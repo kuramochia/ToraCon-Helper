@@ -9,7 +9,11 @@ public partial class ViewModel
     [ObservableProperty]
     private bool engineBrakeAutoOffActionEnabled;
 
-    partial void OnEngineBrakeAutoOffActionEnabledChanged(bool oldValue, bool newValue) => OnActionEnabledChanged<EngineBrakeAutoOffAction>(oldValue, newValue);
+    partial void OnEngineBrakeAutoOffActionEnabledChanged(bool oldValue, bool newValue)
+    {
+        OnActionEnabledChanged<EngineBrakeAutoOffAction>(oldValue, newValue);
+        Save();
+    }
 
     [ObservableProperty]
     private int engineBrakeAutoOffActionLimitSpeedKph;
@@ -18,5 +22,6 @@ public partial class ViewModel
     {
         var action = App.Current.Services.GetService<EngineBrakeAutoOffAction>();
         action!.LimitSpeedKph = value;
+        Save();
     }
 }

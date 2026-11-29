@@ -9,12 +9,20 @@ public partial class ViewModel
     [ObservableProperty]
     private bool autoFullFuelEnabled;
 
-    partial void OnAutoFullFuelEnabledChanged(bool oldValue, bool newValue)  => OnActionEnabledChanged<AutoFullFuelAction>(oldValue, newValue);
+    partial void OnAutoFullFuelEnabledChanged(bool oldValue, bool newValue)
+    {
+        OnActionEnabledChanged<AutoFullFuelAction>(oldValue, newValue);
+        Save();
+    }
 
     [ObservableProperty]
     private bool followSpeedLimitCruiseControlEnabled;
 
-    partial void OnFollowSpeedLimitCruiseControlEnabledChanged(bool oldValue, bool newValue) => OnActionEnabledChanged<FollowSpeedLimitCruiseControlAction>(oldValue, newValue);
+    partial void OnFollowSpeedLimitCruiseControlEnabledChanged(bool oldValue, bool newValue)
+    {
+        OnActionEnabledChanged<FollowSpeedLimitCruiseControlAction>(oldValue, newValue);
+        Save();
+    }
 
 
     [ObservableProperty]
@@ -24,6 +32,7 @@ public partial class ViewModel
     {
         var action = App.Current.Services.GetService<FollowSpeedLimitCruiseControlAction>();
         action!.MphInATS = value;
+        Save();
     }
 
     [ObservableProperty]
@@ -33,5 +42,6 @@ public partial class ViewModel
     {
         var action = App.Current.Services.GetService<FollowSpeedLimitCruiseControlAction>()!;
         action.CruiseControlStep = value;
+        Save();
     }
 }

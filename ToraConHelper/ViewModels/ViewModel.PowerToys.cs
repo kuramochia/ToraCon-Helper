@@ -13,12 +13,20 @@ public partial class ViewModel
     [ObservableProperty]
     private PowerToysViewModel? ets2;
 
-    partial void OnEts2Changed(PowerToysViewModel? oldValue, PowerToysViewModel? newValue) => oldValue?.Dispose();
+    partial void OnEts2Changed(PowerToysViewModel? oldValue, PowerToysViewModel? newValue)
+    {
+        oldValue?.Dispose();
+        Save();
+    }
 
     [ObservableProperty]
     private PowerToysViewModel? ats;
 
-    partial void OnAtsChanged(PowerToysViewModel? oldValue, PowerToysViewModel? newValue) => oldValue?.Dispose();
+    partial void OnAtsChanged(PowerToysViewModel? oldValue, PowerToysViewModel? newValue)
+    {
+        oldValue?.Dispose();
+        Save();
+    }
 
     private void GameProcessDetector_GameProcessEnded(object sender, EventArgs e)
     {
@@ -38,25 +46,6 @@ public partial class ViewModel
         BusJobStages = Array.Empty<BusJobStageInfo>();
         lastRenderTimestamp = 0;
     }
-
-    private static readonly HashSet<string> IgnoreSaveTargetNames = new(new[]
-    {
-        nameof(GameTime),
-        nameof(GameName),
-        nameof(NavigationDistance),
-        nameof(NavigationTime),
-        nameof(TruckName),
-        nameof(CargoName),
-        nameof(NextRestStopTime),
-        nameof(NextMandatoryBreakTime),
-        nameof(IsBusJob),
-        nameof(BusJobMarketName),
-        nameof(BusJobAverageSatisfaction),
-        nameof(BusJobCurrentStage),
-        nameof(BusJobStages)
-    }, StringComparer.InvariantCultureIgnoreCase);
-
-    private bool IsSaveTargetName(string propertyName) => !IgnoreSaveTargetNames.Contains(propertyName);
 
     internal void Save()
     {
@@ -135,9 +124,6 @@ public partial class ViewModel
 
     [ObservableProperty]
     private bool isBusJob;
-
-    [ObservableProperty]
-    private bool isInfoExpanded = true;
 
     [ObservableProperty]
     private string? busJobMarketName;

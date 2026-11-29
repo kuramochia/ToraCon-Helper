@@ -269,8 +269,8 @@
         </ui:CardExpander>
 
         <ui:CardExpander
-            Margin="10"
-            IsExpanded="{Binding IsInfoExpanded, Mode=TwoWay}">
+            IsExpanded="True"
+            Margin="10">
             <ui:CardExpander.Header>
                 <DockPanel LastChildFill="True">
                     <TextBlock 
