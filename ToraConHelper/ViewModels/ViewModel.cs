@@ -2,8 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Diagnostics;
 using ToraConHelper.Services;
 using ToraConHelper.Services.TelemetryActions;
@@ -39,11 +37,6 @@ public partial class ViewModel : ObservableObject, IDisposable
         gameInfoAction.GameInfoUpdated += GameInfoAction_GameInfoUpdated;
         TelemetryActionsManager.AddAction(gameInfoAction);
     }
-    protected override void OnPropertyChanged(PropertyChangedEventArgs e)
-    {
-        base.OnPropertyChanged(e);
-        if (IsSaveTargetName(e.PropertyName)) Save();
-    }
 
     #region General Settings
     [ObservableProperty]
@@ -59,16 +52,23 @@ public partial class ViewModel : ObservableObject, IDisposable
         {
             TelemetryActionsManager?.Start();
         }
+        Save();
     }
 
     [ObservableProperty]
     private bool goToTasktrayOnAppClose;
 
+    partial void OnGoToTasktrayOnAppCloseChanged(bool value) => Save();
+
     [ObservableProperty]
     private bool taskTrayOnStart;
 
+    partial void OnTaskTrayOnStartChanged(bool value) => Save();
+
     [ObservableProperty]
     private bool minimizeOnStart;
+
+    partial void OnMinimizeOnStartChanged(bool value) => Save();
 
     [RelayCommand]
     private void RegisterStartup() => Process.Start(SettingAppStartupUrl);
@@ -76,6 +76,7 @@ public partial class ViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string? lastShownPage;
 
+    partial void OnLastShownPageChanged(string? value) => Save();
 
     #endregion
 

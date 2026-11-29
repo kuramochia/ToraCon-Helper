@@ -11,7 +11,11 @@ public partial class ViewModel
     [ObservableProperty]
     private bool blinkerLikeRealCarActionEnabled;
 
-    partial void OnBlinkerLikeRealCarActionEnabledChanged(bool oldValue, bool newValue) => OnActionEnabledChanged<BlinkerLikeRealCarAction>(oldValue, newValue);
+    partial void OnBlinkerLikeRealCarActionEnabledChanged(bool oldValue, bool newValue)
+    {
+        OnActionEnabledChanged<BlinkerLikeRealCarAction>(oldValue, newValue);
+        Save();
+    }
 
     [ObservableProperty]
     private bool blinkerLikeRealCarDInputActionEnabled;
@@ -19,13 +23,20 @@ public partial class ViewModel
     partial void OnBlinkerLikeRealCarDInputActionEnabledChanged(bool oldValue, bool newValue)
     {
         OnActionEnabledChanged<BlinkerLikeRealCarDInputAction>(oldValue, newValue);
-        OnBlinkerDInputJoyStickTypeChanged(BlinkerDInputJoyStickType);
+        UpdateBlinkerDInputJoyStickType(BlinkerDInputJoyStickType);
+        Save();
     }
 
     [ObservableProperty]
     private BlinkerJoyStickType blinkerDInputJoyStickType;
 
     partial void OnBlinkerDInputJoyStickTypeChanged(BlinkerJoyStickType value)
+    {
+        UpdateBlinkerDInputJoyStickType(value);
+        Save();
+    }
+
+    private void UpdateBlinkerDInputJoyStickType(BlinkerJoyStickType value)
     {
         var action = App.Current.Services.GetService<BlinkerLikeRealCarDInputAction>();
 
@@ -46,7 +57,11 @@ public partial class ViewModel
     [ObservableProperty]
     private bool blinkerHideOnSteeringActionEnabled;
 
-    partial void OnBlinkerHideOnSteeringActionEnabledChanged(bool oldValue, bool newValue) => OnActionEnabledChanged<BlinkerHideOnSteeringAction>(oldValue, newValue);
+    partial void OnBlinkerHideOnSteeringActionEnabledChanged(bool oldValue, bool newValue)
+    {
+        OnActionEnabledChanged<BlinkerHideOnSteeringAction>(oldValue, newValue);
+        Save();
+    }
 
     // ハンドル回転角
     [ObservableProperty]
@@ -56,13 +71,18 @@ public partial class ViewModel
     {
         BlinkerHideBySteeringAngleChanged();
         BlinkerForLaneChangeSteeringAngleChanged();
+        Save();
     }
 
     // ウィンカー消す角度
     [ObservableProperty]
     private int blinkerHideBySteeringAngle;
 
-    partial void OnBlinkerHideBySteeringAngleChanged(int newValue) => BlinkerHideBySteeringAngleChanged();
+    partial void OnBlinkerHideBySteeringAngleChanged(int newValue)
+    {
+        BlinkerHideBySteeringAngleChanged();
+        Save();
+    }
 
     private void BlinkerHideBySteeringAngleChanged()
     {
@@ -75,7 +95,11 @@ public partial class ViewModel
     [ObservableProperty]
     private bool blinkerForLaneChangeEnabled;
 
-    partial void OnBlinkerForLaneChangeEnabledChanged(bool oldValue, bool newValue) => OnActionEnabledChanged<BlinkerForLaneChangeAction>(oldValue, newValue);
+    partial void OnBlinkerForLaneChangeEnabledChanged(bool oldValue, bool newValue)
+    {
+        OnActionEnabledChanged<BlinkerForLaneChangeAction>(oldValue, newValue);
+        Save();
+    }
 
     // 車線変更ウィンカー監視開始速度
     [ObservableProperty]
@@ -85,6 +109,7 @@ public partial class ViewModel
     {
         var action = App.Current.Services.GetService<BlinkerForLaneChangeAction>();
         action!.LowerLimitKph = value;
+        Save();
     }
 
     // 車線変更ウィンカー監視範囲ステアリング角度
@@ -94,6 +119,7 @@ public partial class ViewModel
     partial void OnBlinkerForLaneChangeSteeringAngleChanged(int value)
     {
         BlinkerForLaneChangeSteeringAngleChanged();
+        Save();
     }
 
     private void BlinkerForLaneChangeSteeringAngleChanged()
@@ -111,13 +137,18 @@ public partial class ViewModel
     {
         var action = App.Current.Services.GetService<BlinkerForLaneChangeAction>();
         action!.OffTime = TimeSpan.FromSeconds(value);
+        Save();
     }
 
     // リバース時に自動的にフラッシャーを点灯させるアクション
     [ObservableProperty]
     public bool autoFlasherAtReverseActionEnabled;
 
-    partial void OnAutoFlasherAtReverseActionEnabledChanged(bool oldValue, bool newValue) => OnActionEnabledChanged<AutoFlasherAtReverseAction>(oldValue, newValue);
+    partial void OnAutoFlasherAtReverseActionEnabledChanged(bool oldValue, bool newValue)
+    {
+        OnActionEnabledChanged<AutoFlasherAtReverseAction>(oldValue, newValue);
+        Save();
+    }
 
     // リバース解除した時にフラッシャーが点灯していても無視するかどうか
     [ObservableProperty]
@@ -127,5 +158,6 @@ public partial class ViewModel
     {
         var action = App.Current.Services.GetService<AutoFlasherAtReverseAction>();
         action!.IgnoreFlasherOffWhenReverseOff = value;
+        Save();
     }
 }
