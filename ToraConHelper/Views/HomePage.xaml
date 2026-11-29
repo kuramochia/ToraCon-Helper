@@ -41,7 +41,7 @@
     <StackPanel>
         <ui:CardExpander Margin="10" IsExpanded="True">
             <ui:CardExpander.Header>
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="全体設定" />
+                <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="全体設定" />
             </ui:CardExpander.Header>
             <StackPanel>
                 <ui:Card>
@@ -50,7 +50,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="テレメトリー動作" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="テレメトリー動作" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=IsActive}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -63,7 +63,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="アプリ終了時にタスクトレイに格納" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="アプリ終了時にタスクトレイに格納" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=GoToTasktrayOnAppClose}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -76,7 +76,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="起動時にタスクトレイに格納" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="起動時にタスクトレイに格納" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=TaskTrayOnStart}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -89,7 +89,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="起動時に最小化" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="起動時に最小化" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=MinimizeOnStart}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -102,7 +102,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="スタートアップに登録" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="スタートアップに登録" />
                         <ui:Button Grid.Column="1" Command="{Binding Path=RegisterStartupCommand}" Content="設定" />
                     </Grid>
                     <ui:Card.Footer>
@@ -118,7 +118,7 @@
 
         <ui:CardExpander Margin="10" IsExpanded="True">
             <ui:CardExpander.Header>
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="ウィンカー関連 アクション設定" />
+                <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ウィンカー関連 アクション設定" />
             </ui:CardExpander.Header>
             <StackPanel>
                 <ui:Card>
@@ -127,7 +127,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="ウィンカー戻す動作を実車に近づける" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="ウィンカー戻す動作を実車に近づける" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=BlinkerLikeRealCarActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -141,7 +141,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="(トラコン専用) DirectInput を使ってウィンカー戻す動作を実車に近づける" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="(トラコン専用) DirectInput を使ってウィンカー戻す動作を実車に近づける" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=BlinkerLikeRealCarDInputActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -170,7 +170,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="ウィンカー オートキャンセルが動作するハンドル回転角度を調整" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="ウィンカー オートキャンセルが動作するハンドル回転角度を調整" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=BlinkerHideOnSteeringActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -209,7 +209,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="高速道路 車線変更用ショート ウィンカー" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="高速道路 車線変更用ショート ウィンカー" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=BlinkerForLaneChangeEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -283,7 +283,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="リバースギアとフラッシャー(ハザードランプ)を連動する" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="リバースギアとフラッシャー(ハザードランプ)を連動する" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=AutoFlasherAtReverseActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -306,7 +306,7 @@
 
         <ui:CardExpander Margin="10" IsExpanded="True">
             <ui:CardExpander.Header>
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="リターダー関連 アクション設定" />
+                <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="リターダー関連 アクション設定" />
             </ui:CardExpander.Header>
             <StackPanel>
                 <ui:Card>
@@ -315,7 +315,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="指定速度以下でリターダーを全部戻す" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="指定速度以下でリターダーを全部戻す" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=RetarderAllReduceActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -348,7 +348,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="リターダーを一段入れたら最大段数まで上げる" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="リターダーを一段入れたら最大段数まで上げる" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=RetarderFullOnActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -361,7 +361,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="リターダーを最大段数から一段下げたら全段下げる" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="リターダーを最大段数から一段下げたら全段下げる" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=RetarderFullOffActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -374,7 +374,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="指定速度以下でリターダーを自動的にオフ" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="指定速度以下でリターダーを自動的にオフ" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=RetarderAutoOffActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -408,7 +408,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="リターダーの入力を N 段スキップ" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="リターダーの入力を N 段スキップ" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=RetarderSkipInputActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -439,7 +439,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="アクセルを踏んでいる状態でリターダーを全部戻す" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="アクセルを踏んでいる状態でリターダーを全部戻す" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=RetarderAllReduceOnThrottleEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -452,7 +452,7 @@
 
         <ui:CardExpander Margin="10" IsExpanded="True">
             <ui:CardExpander.Header>
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="エンジンブレーキ関連 アクション設定" />
+                <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="エンジンブレーキ関連 アクション設定" />
             </ui:CardExpander.Header>
             <StackPanel>
                 <ui:Card>
@@ -461,7 +461,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="指定速度以下でエンジンブレーキを自動的にオフ" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="指定速度以下でエンジンブレーキを自動的にオフ" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=EngineBrakeAutoOffActionEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -494,7 +494,7 @@
 
         <ui:CardExpander Margin="10" IsExpanded="True">
             <ui:CardExpander.Header>
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="その他 アクション設定" />
+                <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="その他 アクション設定" />
             </ui:CardExpander.Header>
             <StackPanel>
                 <ui:Card>
@@ -503,7 +503,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="制限速度に合わせてクルーズコントロールを自動設定" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="制限速度に合わせてクルーズコントロールを自動設定" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=FollowSpeedLimitCruiseControlEnabled}" />
                     </Grid>
                     <ui:Card.Footer>
@@ -529,7 +529,7 @@
                             <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource switchTitleTextBlockStyle}" Text="給油を開始すると、ボタンを離しても満タンまで給油し続ける" />
+                        <TextBlock Style="{DynamicResource switchTitleTextBlockStyle}" Text="給油を開始すると、ボタンを離しても満タンまで給油し続ける" />
                         <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding Path=AutoFullFuelEnabled}" />
                     </Grid>
                 </ui:Card>

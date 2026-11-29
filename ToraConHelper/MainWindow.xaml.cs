@@ -50,6 +50,7 @@ public partial class MainWindow
                 Wpf.Ui.Controls.WindowBackdropType.Mica, // Background type
                 true                                     // Whether to change accents automatically
             );
+            Wpf.Ui.Appearance.ApplicationThemeManager.ApplySystemTheme();
 
             // 最後に表示した Page を保存
             navigationView.Navigated += (sender, args) => viewModel.LastShownPage = args.Page.GetType().Name;
