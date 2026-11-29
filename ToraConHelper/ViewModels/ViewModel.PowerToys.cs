@@ -94,7 +94,8 @@ public partial class ViewModel
             .Select(item => new BusJobStageInfo(
                 item.Stage,
                 e.Telemetry.CommonValues.GameTime.Value,
-                FormatGameTime(item.Stage.PlannedArrivalTime)))
+                FormatGameTime(item.Stage.PlannedArrivalTime),
+                FormatGameTime(item.Stage.ActualDepartureTime)))
             .ToArray();
 
         NextRestStopTime = TimeSpan.FromMinutes(Math.Max(0, e.Telemetry.CommonValues.NextRestStop.Value));
@@ -161,16 +162,20 @@ public sealed class BusJobStageInfo
     public bool IsPastPlannedArrival { get; }
     public string? PlannedArrivalTime { get; }
 
+    public string? ActualDepartureTime { get; }
+
     public BusJobStageInfo(
         SCSTelemetry.BusJob.Stage stage,
         uint currentTime,
-        string? plannedArrivalTime)
+        string? plannedArrivalTime,
+        string? actualDepartureTime)
     {
         SourceName = stage.SourceName;
         DestinationName = stage.DestinationName;
         PlannedEnteringPassengers = stage.PlannedEnteringPassengers;
         PlannedLeavingPassengers = stage.PlannedLeavingPassengers;
         PlannedArrivalTime = plannedArrivalTime;
+        ActualDepartureTime = actualDepartureTime;
         if (stage.PlannedArrivalTime.HasValue)
         {
             var difference = (long)currentTime - stage.PlannedArrivalTime.Value;
@@ -181,5 +186,7 @@ public sealed class BusJobStageInfo
                 ? $"{sign}{minutes / 60}時間{minutes % 60}分"
                 : $"{sign}{minutes}分";
         }
+
+        ActualDepartureTime = actualDepartureTime;
     }
 }

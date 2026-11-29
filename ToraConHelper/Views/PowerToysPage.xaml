@@ -35,13 +35,13 @@
         <DataTemplate x:Key="profileTemplate">
             <ui:CardAction Command="{Binding OpenFolderCommand}">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}">
+                    <TextBlock Style="{DynamicResource BodyStrongTextBlockStyle}">
                         <Run Text="{Binding DecodedName}" />
                         <Run>(</Run>
                         <Run Text="{Binding Name}" />
                         <Run>)</Run>
                     </TextBlock>
-                    <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                    <TextBlock Style="{DynamicResource BodyTextBlockStyle}">
                         <Run>最終更新：</Run>
                         <Run Text="{Binding LastWriteTime, StringFormat=yyyy年MM月dd日 HH:mm:ss}" />
                     </TextBlock>
@@ -95,7 +95,7 @@
                             </TextBlock>
                         </Button.Content>
                     </Button>
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Euro Truck Simulator 2" />
+                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Euro Truck Simulator 2" />
                 </DockPanel>
             </ui:CardExpander.Header>
             <StackPanel>
@@ -112,7 +112,7 @@
                                 </TextBlock>
                             </Button.Content>
                         </Button>
-                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
+                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
                     </DockPanel>
                     <ui:Card.Footer>
                         <StackPanel>
@@ -153,13 +153,13 @@
                     </ui:Card.Footer>
                 </ui:Card>
                 <ui:Card>
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
+                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
                     <ui:Card.Footer>
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding LocalProfiles}" />
                     </ui:Card.Footer>
                 </ui:Card>
                 <ui:Card>
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
+                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
                     <ui:Card.Footer>
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding SteamProfiles}" />
                     </ui:Card.Footer>
@@ -196,7 +196,7 @@
                             </TextBlock>
                         </Button.Content>
                     </Button>
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="American Truck Simulator" />
+                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="American Truck Simulator" />
                 </DockPanel>
             </ui:CardExpander.Header>
             <StackPanel>
@@ -213,7 +213,7 @@
                                 </TextBlock>
                             </Button.Content>
                         </Button>
-                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
+                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
                     </DockPanel>
                     <ui:Card.Footer>
                         <StackPanel>
@@ -254,13 +254,13 @@
                     </ui:Card.Footer>
                 </ui:Card>
                 <ui:Card>
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
+                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
                     <ui:Card.Footer>
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding LocalProfiles}" />
                     </ui:Card.Footer>
                 </ui:Card>
                 <ui:Card>
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
+                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
                     <ui:Card.Footer>
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding SteamProfiles}" />
                     </ui:Card.Footer>
@@ -274,21 +274,21 @@
             <ui:CardExpander.Header>
                 <DockPanel LastChildFill="True">
                     <TextBlock 
-                            Style="{StaticResource TitleTextBlockStyle}" 
+                            Style="{DynamicResource TitleTextBlockStyle}" 
                             Margin="20,0"
                             DockPanel.Dock="Right" x:Name="realTimeTitleText"/>
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Info" />
+                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Info" />
                 </DockPanel>
             </ui:CardExpander.Header>
             <StackPanel>
                 <ui:Card>
                     <DockPanel LastChildFill="True">
                         <TextBlock 
-                            Style="{StaticResource TitleTextBlockStyle}" 
+                            Style="{DynamicResource TitleTextBlockStyle}" 
                             Margin="20,0"
                             DockPanel.Dock="Right"
                             Text="{Binding Path=TruckName}"/>
-                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="車両" />
+                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="車両" />
                     </DockPanel>
                     <ui:Card.Footer>
                         <Grid>
@@ -306,7 +306,7 @@
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock 
-                                        Style="{StaticResource TitleTextBlockStyle}" 
+                                        Style="{DynamicResource TitleTextBlockStyle}" 
                                         Margin="20,0"
                                         DockPanel.Dock="Right">
                                             <TextBlock.Text>
@@ -316,60 +316,60 @@
                                                 </MultiBinding>
                                             </TextBlock.Text>
                                         </TextBlock>
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="移動距離" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="移動距離" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock 
-                                                Style="{StaticResource TitleTextBlockStyle}" 
+                                                Style="{DynamicResource TitleTextBlockStyle}"
                                                 Margin="20,0"
                                                 DockPanel.Dock="Right"
                                                 Text="{Binding Path=NavigationTime, Converter={StaticResource tsConv}}"/>
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="所要時間" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="所要時間" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock 
-                                        Style="{StaticResource TitleTextBlockStyle}" 
+                                        Style="{DynamicResource TitleTextBlockStyle}" 
                                         Margin="20,0"
                                         DockPanel.Dock="Right"
                                         TextWrapping="WrapWithOverflow"
                                         Text="{Binding Path=CargoName}"/>
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="荷物" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="荷物" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock 
-                                        Style="{StaticResource remainingTimeTextBlockStyle}" 
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right"
-                                        Tag="{Binding Path=NextRestStopTime}"
-                                        Text="{Binding Path=NextRestStopTime, Converter={StaticResource tsConv}}"/>
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="休息まで" />
+                                            Style="{DynamicResource remainingTimeTextBlockStyle}" 
+                                            Margin="20,0"
+                                            DockPanel.Dock="Right"
+                                            Tag="{Binding Path=NextRestStopTime}"
+                                            Text="{Binding Path=NextRestStopTime, Converter={StaticResource tsConv}}"/>
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="休息まで" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock 
-                                        Style="{StaticResource remainingTimeTextBlockStyle}" 
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right"
-                                        Tag="{Binding Path=NextMandatoryBreakTime}"
-                                        Text="{Binding Path=NextMandatoryBreakTime, Converter={StaticResource tsConv}}"/>
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="法定休憩まで" />
+                                            Style="{DynamicResource remainingTimeTextBlockStyle}" 
+                                            Margin="20,0"
+                                            DockPanel.Dock="Right"
+                                            Tag="{Binding Path=NextMandatoryBreakTime}"
+                                            Text="{Binding Path=NextMandatoryBreakTime, Converter={StaticResource tsConv}}"/>
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="法定休憩まで" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock
-                                        Style="{StaticResource TitleTextBlockStyle}"
+                                        Style="{DynamicResource TitleTextBlockStyle}"
                                         Margin="20,0"
                                         DockPanel.Dock="Right"
                                         Text="{Binding GameTime, StringFormat={}{0:HH:mm}}" />
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
                                     </DockPanel>
                                 </ui:Card>
                             </StackPanel>
@@ -389,19 +389,19 @@
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right"
-                                        Style="{StaticResource TitleTextBlockStyle}"
-                                        Text="{Binding BusJobCurrentStage}" />
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="停留所" />
+                                            Margin="20,0"
+                                            DockPanel.Dock="Right"
+                                            Style="{DynamicResource TitleTextBlockStyle}"
+                                            Text="{Binding BusJobCurrentStage}" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="停留所" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock
-                                        Style="{StaticResource TitleTextBlockStyle}"
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right">
+                                            Style="{DynamicResource TitleTextBlockStyle}"
+                                            Margin="20,0"
+                                            DockPanel.Dock="Right">
                                             <TextBlock.Text>
                                                 <MultiBinding Converter="{StaticResource distanceConv}">
                                                     <Binding Path="NavigationDistance" />
@@ -409,17 +409,17 @@
                                                 </MultiBinding>
                                             </TextBlock.Text>
                                         </TextBlock>
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="移動距離" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="移動距離" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
                                     <DockPanel LastChildFill="True">
                                         <TextBlock
-                                        Style="{StaticResource TitleTextBlockStyle}"
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right"
-                                        Text="{Binding BusJobAverageSatisfaction, StringFormat={}{0:P0}}" />
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="満足度" />
+                                            Style="{DynamicResource TitleTextBlockStyle}"
+                                            Margin="20,0"
+                                            DockPanel.Dock="Right"
+                                            Text="{Binding BusJobAverageSatisfaction, StringFormat={}{0:P0}}" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="満足度" />
                                     </DockPanel>
                                 </ui:Card>
                                 <ui:Card>
@@ -436,20 +436,20 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Border
-                                                Margin="2,4"
-                                                Padding="8"
-                                                BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
-                                                BorderThickness="1"
-                                                CornerRadius="4">
+                                                    Margin="2,4"
+                                                    Padding="8"
+                                                    BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
                                                             <ColumnDefinition Width="Auto" />
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock
-                                                        VerticalAlignment="Center"
-                                                        FontSize="20"
-                                                        Style="{StaticResource BodyStrongTextBlockStyle}">
+                                                            VerticalAlignment="Center"
+                                                            FontSize="20"
+                                                            Style="{DynamicResource BodyStrongTextBlockStyle}">
                                                         <Run Text="{Binding SourceName, Mode=OneWay}" />
                                                         <LineBreak />
                                                         <Run Text=" → " />
@@ -462,17 +462,17 @@
                                                                 <TextBlock.Style>
                                                                     <Style BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
                                                                         <Style.Triggers>
-                                                                            <DataTrigger Binding="{Binding TimeUntilPlannedArrival}" Value="{x:Null}">
-                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            <DataTrigger Binding="{Binding ActualDepartureTime}" Value="{x:Null}">
+                                                                                <Setter Property="Visibility" Value="Hidden" />
                                                                             </DataTrigger>
                                                                         </Style.Triggers>
                                                                     </Style>
                                                                 </TextBlock.Style>
-                                                                <Run Foreground="White" Text="残り時間 : " />
+                                                                <Run Text="残り時間 : " />
                                                                 <Run Text="{Binding TimeUntilPlannedArrival, Mode=OneWay}">
                                                                     <Run.Style>
                                                                         <Style TargetType="Run">
-                                                                            <Setter Property="Foreground" Value="Green" />
+                                                                            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                                                                             <Style.Triggers>
                                                                                 <DataTrigger Binding="{Binding IsPastPlannedArrival}" Value="True">
                                                                                     <Setter Property="Foreground" Value="Red" />
@@ -483,9 +483,9 @@
                                                                 </Run>
                                                             </TextBlock>
                                                             <TextBlock
-                                                            HorizontalAlignment="Right"
-                                                            FontSize="20"
-                                                            Style="{StaticResource BodyTextBlockStyle}">
+                                                                HorizontalAlignment="Right"
+                                                                FontSize="20"
+                                                                Style="{DynamicResource BodyTextBlockStyle}">
                                                                 <Run Text="到着予定 : " />
                                                                 <Run Text="{Binding PlannedArrivalTime, Mode=OneWay}" />
                                                             </TextBlock>
@@ -501,9 +501,9 @@
                                         <TextBlock
                                         Margin="20,0"
                                         DockPanel.Dock="Right"
-                                        Style="{StaticResource TitleTextBlockStyle}"
+                                        Style="{DynamicResource TitleTextBlockStyle}"
                                         Text="{Binding GameTime, StringFormat={}{0:HH:mm}}" />
-                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
+                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
                                     </DockPanel>
                                 </ui:Card>
                             </StackPanel>

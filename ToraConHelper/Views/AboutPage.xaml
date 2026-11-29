@@ -23,7 +23,7 @@
                     Height="40"
                     Margin="10" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="トラコン ヘルパーアプリ(仮称)" />
+                    <TextBlock Style="{DynamicResource TitleTextBlockStyle}" Text="トラコン ヘルパーアプリ(仮称)" />
                     <TextBlock>
                         <Run Text="Version: " />
                         <Run Text="{Binding RelativeSource={RelativeSource AncestorType=local:AboutPage}, Path=FileVersion, Mode=OneTime}" />

@@ -30,6 +30,7 @@ public partial class InstallerWindow
             Wpf.Ui.Controls.WindowBackdropType.Mica, // Background type
             true                                     // Whether to change accents automatically
         );
+        Wpf.Ui.Appearance.ApplicationThemeManager.ApplySystemTheme();
 
         _ = Task.Run(() =>
         {
