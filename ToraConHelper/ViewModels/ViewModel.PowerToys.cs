@@ -48,7 +48,12 @@ public partial class ViewModel
         nameof(TruckName),
         nameof(CargoName),
         nameof(NextRestStopTime),
-        nameof(NextMandatoryBreakTime)
+        nameof(NextMandatoryBreakTime),
+        nameof(IsBusJob),
+        nameof(BusJobMarketName),
+        nameof(BusJobAverageSatisfaction),
+        nameof(BusJobCurrentStage),
+        nameof(BusJobStages)
     }, StringComparer.InvariantCultureIgnoreCase);
 
     private bool IsSaveTargetName(string propertyName) => !IgnoreSaveTargetNames.Contains(propertyName);
