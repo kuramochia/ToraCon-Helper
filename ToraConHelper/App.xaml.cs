@@ -1,165 +1,151 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using H.NotifyIcon;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
 using ToraConHelper.Installer;
 using ToraConHelper.Services;
 using ToraConHelper.Services.TelemetryActions;
 using ToraConHelper.ViewModels;
 using ToraConHelper.Views;
-using Wpf.Ui.Abstractions;
-using WpfUi = Wpf.Ui.Controls;
 
 namespace ToraConHelper;
 
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
 public partial class App : Application
 {
-    public App() : base()
+    private readonly EventWaitHandle singleInstanceEvent;
+    private readonly bool installMode;
+    private RegisteredWaitHandle? registeredWait;
+    private TaskbarIcon? tray;
+    private MessageOnlyWindow? messageWindow;
+    private Window? window;
+    private bool exiting;
+
+    public App(EventWaitHandle singleInstanceEvent, bool installMode)
     {
-        Services = ConfigureServices();
+        this.singleInstanceEvent = singleInstanceEvent;
+        this.installMode = installMode;
         InitializeComponent();
+        UnhandledException += (_, e) =>
+        {
+            e.Handled = true;
+            Debug.WriteLine(e.Exception);
+            NativeWindow.ShowError(e.Exception.ToString());
+            Shutdown();
+        };
+        Services = ConfigureServices();
     }
-
-    internal EventWaitHandle SingleInstanceEvent { private get; set; } = null!;
-
-    private RegisteredWaitHandle? registeredWaitHandle;
-
-    private bool isExiting;
-
-    private System.Windows.Forms.NotifyIcon? notifyIcon;
-
-    private EventHandler? showAction;
-
-    private EventHandler? showPowerToysAction;
 
     public new static App Current => (App)Application.Current;
+    public ServiceProvider Services { get; }
+    public MainWindow? MainWindow => window as MainWindow;
 
-    public IServiceProvider Services { get; }
-
-    private MessageOnlyWindow? messageOnlyWindow;
-
-
-    protected override async void OnStartup(StartupEventArgs e)
+    protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        base.OnStartup(e);
-        // ちょっと雑だけど、MainWindowを DI から取る -> ViewModel を DI から取る → 初期化と動作開始、という流れ
-        MainWindow = Services.GetRequiredService<MainWindow>();
-        //MainWindow.Show();
-
-        showAction = (object s, EventArgs e) =>
+        if (installMode)
         {
-            MainWindow.ShowInTaskbar = true;
-            MainWindow.Show();
-            MainWindow.Activate();
+            window = new InstallerWindow();
+            window.Closed += (_, _) => { window = null; Shutdown(); };
+            window.Activate();
+            return;
+        }
 
-            // 最小化していたら表示する
-            if (MainWindow.WindowState == WindowState.Minimized) MainWindow.WindowState = WindowState.Normal;
+        var main = Services.GetRequiredService<MainWindow>();
+        window = main;
+        var dispatcher = Services.GetRequiredService<UiDispatcher>();
+        var menu = new MenuFlyout();
+        AddMenu("表示", main.ShowWindow);
+        AddMenu("PowerToys を表示", () => { main.ShowWindow(); main.ShowPowerToysPage(); });
+        AddMenu("終了", Shutdown);
+        tray = new TaskbarIcon
+        {
+            ToolTipText = "ToraCon Helper",
+            IconSource = new BitmapImage(new Uri("ms-appx:///icon.ico")),
+            ContextFlyout = menu,
+            DoubleClickCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(main.ShowWindow),
         };
+        tray.ForceCreate(false);
+        registeredWait = ThreadPool.RegisterWaitForSingleObject(singleInstanceEvent,
+            (_, timedOut) => { if (!timedOut && !exiting) dispatcher.Enqueue(main.ShowWindow); },
+            null, Timeout.Infinite, false);
+        messageWindow = new MessageOnlyWindow(WinRT.Interop.WindowNative.GetWindowHandle(main), Shutdown);
+        main.Start();
 
-        showPowerToysAction = (object s, EventArgs e) =>
+        void AddMenu(string text, Action action)
         {
-            showAction(s, e);
-            ((MainWindow)MainWindow).ShowPowerToysPage();
-        };
-
-        // タスクトレイアイコン
-        using var icon = GetResourceStream(new Uri("icon.ico", UriKind.Relative)).Stream;
-        var menu = new System.Windows.Forms.ContextMenuStrip();
-        menu.Items.Add("表示", null, showAction);
-        menu.Items.Add("PowerToys を表示", null, showPowerToysAction);
-        menu.Items.Add("終了", null, (s, e) => Shutdown());
-        notifyIcon = new System.Windows.Forms.NotifyIcon
-        {
-            Visible = true,
-            Icon = new System.Drawing.Icon(icon),
-            Text = "ToraCon Helper",
-            ContextMenuStrip = menu,
-        };
-        notifyIcon.DoubleClick += showAction;
-
-        // 多重起動時の表示依頼を拾う
-        registeredWaitHandle = ThreadPool.RegisterWaitForSingleObject(
-            SingleInstanceEvent,
-            OnSingleInstanceEventSignaled,
-            null,
-            Timeout.Infinite,
-            false);
-
-        // Telemetry DLL 更新チェック
-        await CheckTelemetryDLLAsync();
-
-        // メッセージ専用ウィンドウを作成
-        messageOnlyWindow = new();
-        messageOnlyWindow.Show();
-    }
-
-    private async Task CheckTelemetryDLLAsync()
-    {
-        var installer = new PluginInstaller();
-        if (installer.NeedInstall())
-        {
-            var msg = $"Telemetry DLL が更新されています。インストールを行いますか？{Environment.NewLine}管理者権限が必要です。";
-            var msgBox = new WpfUi.MessageBox
+            var item = new MenuFlyoutItem
             {
-                Title = MainWindow.Title,
-                Content = msg,
-                PrimaryButtonText = "はい",
-                CloseButtonText = "いいえ",
-                IsPrimaryButtonEnabled  = true,
-                IsCloseButtonEnabled = true,
+                Text = text,
+                Command = new CommunityToolkit.Mvvm.Input.RelayCommand(action),
             };
-            if((await msgBox.ShowDialogAsync()) == WpfUi.MessageBoxResult.Primary)
-            {
-                // Create new process
-                var pInfo = new ProcessStartInfo("ToraConHelper_installer.exe", "-install")
-                {
-                    Verb = "runas",
-                    UseShellExecute = true,
-                };
-                Process.Start(pInfo);
-            }
+            menu.Items.Add(item);
         }
     }
 
-    protected override void OnExit(ExitEventArgs e)
+    internal async System.Threading.Tasks.Task CheckTelemetryDllAsync(FrameworkElement root)
     {
-        isExiting = true;
-        registeredWaitHandle?.Unregister(null);
-        registeredWaitHandle = null;
-        // Singleton Cleanup
-        (Services as IDisposable)?.Dispose();
-        notifyIcon!.DoubleClick -= showAction;
-        notifyIcon!.Dispose();
-        messageOnlyWindow?.Close();
-        messageOnlyWindow?.Dispose();
-        base.OnExit(e);
+        if (!new PluginInstaller().NeedInstall()) return;
+        var dialog = new ContentDialog
+        {
+            XamlRoot = root.XamlRoot,
+            Title = window!.Title,
+            Content = $"Telemetry DLL が更新されています。インストールを行いますか？{Environment.NewLine}管理者権限が必要です。",
+            PrimaryButtonText = "はい",
+            CloseButtonText = "いいえ",
+            DefaultButton = ContentDialogButton.Primary,
+        };
+        if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+        try
+        {
+            Process.Start(new ProcessStartInfo("ToraConHelper_installer.exe", "-install")
+            {
+                UseShellExecute = true,
+                Verb = "runas",
+            });
+        }
+        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
+        {
+            Debug.WriteLine($"Telemetry DLL installation was cancelled: {ex.Message}");
+        }
     }
 
-    private ServiceProvider ConfigureServices()
+    public void Shutdown()
+    {
+        if (exiting) return;
+        exiting = true;
+        try
+        {
+            registeredWait?.Unregister(null);
+            tray?.Dispose();
+            messageWindow?.Dispose();
+            if (window is MainWindow main) main.CloseForExit();
+            else window?.Close();
+        }
+        finally
+        {
+            Services.GetRequiredService<UiDispatcher>().Dispose();
+            try { Services.Dispose(); }
+            finally { Exit(); }
+        }
+    }
+
+    private static ServiceProvider ConfigureServices()
     {
         var services = new ServiceCollection();
-        // Views
+        services.AddSingleton<UiDispatcher>();
         services.AddSingleton<MainWindow>();
         services.AddSingleton<HomePage>();
-        services.AddSingleton<AboutPage>();
         services.AddSingleton<PowerToysPage>();
-        services.AddSingleton<INavigationViewPageProvider, NavigationViewPageService>();
-
-        // ViewModels
+        services.AddSingleton<AboutPage>();
         services.AddSingleton<ViewModel>();
         services.AddSingleton<MainWindowViewModel>();
-
-        // Services
         services.AddSingleton<ISettingFileManager, SettingFileManager>();
         services.AddSingleton<TelemetryActionsManager>();
         services.AddSingleton<GameProcessDetector>();
-
-        // Services.TelemetryActions
         services.AddSingleton<BlinkerLikeRealCarAction>();
         services.AddSingleton<RetarderAllReduceAction>();
         services.AddSingleton<BlinkerHideOnSteeringAction>();
@@ -175,23 +161,6 @@ public partial class App : Application
         services.AddSingleton<GameInfoAction>();
         services.AddSingleton<FollowSpeedLimitCruiseControlAction>();
         services.AddSingleton<AutoFlasherAtReverseAction>();
-
         return services.BuildServiceProvider();
-    }
-
-    private void OnSingleInstanceEventSignaled(object? state, bool timedOut)
-    {
-        if (timedOut || isExiting)
-        {
-            return;
-        }
-
-        Dispatcher.BeginInvoke(new Action(() =>
-        {
-            if (!isExiting)
-            {
-                showAction?.Invoke(this, EventArgs.Empty);
-            }
-        }));
     }
 }

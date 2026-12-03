@@ -13,6 +13,7 @@ public partial class ViewModel : ObservableObject, IDisposable
     private const string SettingAppStartupUrl = "ms-settings:startupapps";
     private readonly bool isInitialization;
     private readonly ISettingFileManager settingFile;
+    private readonly UiDispatcher dispatcher;
 
     internal GameInfoAction GameInfoAction { get; private set; }
 
@@ -20,8 +21,9 @@ public partial class ViewModel : ObservableObject, IDisposable
 
     internal TelemetryActionsManager TelemetryActionsManager { get; private set; }
 
-    public ViewModel(ISettingFileManager settingFile, TelemetryActionsManager telemetryActionsManager, GameProcessDetector gameProcessDetector, GameInfoAction gameInfoAction) : base()
+    public ViewModel(ISettingFileManager settingFile, TelemetryActionsManager telemetryActionsManager, GameProcessDetector gameProcessDetector, GameInfoAction gameInfoAction, UiDispatcher dispatcher) : base()
     {
+        this.dispatcher = dispatcher;
         this.settingFile = settingFile;
         TelemetryActionsManager = telemetryActionsManager;
         GameProcessDetector = gameProcessDetector;
@@ -37,6 +39,8 @@ public partial class ViewModel : ObservableObject, IDisposable
         gameInfoAction.GameInfoUpdated += GameInfoAction_GameInfoUpdated;
         TelemetryActionsManager.AddAction(gameInfoAction);
     }
+
+    internal void Dispatch(Action action) => dispatcher.Enqueue(action);
 
     #region General Settings
     [ObservableProperty]
@@ -71,7 +75,7 @@ public partial class ViewModel : ObservableObject, IDisposable
     partial void OnMinimizeOnStartChanged(bool value) => Save();
 
     [RelayCommand]
-    private void RegisterStartup() => Process.Start(SettingAppStartupUrl);
+    private void RegisterStartup() => Helpers.ShellHelper.Open(SettingAppStartupUrl);
 
     [ObservableProperty]
     private string? lastShownPage;

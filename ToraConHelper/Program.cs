@@ -1,48 +1,29 @@
-﻿using System;
-using System.IO;
-using System.Runtime;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
+using System;
 using System.Threading;
-using ToraConHelper.Installer;
 
 namespace ToraConHelper;
 
-public class Program
+public static class Program
 {
     [STAThread]
     public static void Main(string[] args)
     {
-        if (args.Length == 1 && string.Equals("-install", args[0], StringComparison.OrdinalIgnoreCase))
+        var install = args.Length == 1 && string.Equals("-install", args[0], StringComparison.OrdinalIgnoreCase);
+        using var singleInstanceEvent = new EventWaitHandle(false, EventResetMode.AutoReset, install ? null : "ToraConHelper", out var createdNew);
+        if (!install && !createdNew)
         {
-            var pluginApp = new PluginApp();
-            pluginApp.Run();
+            singleInstanceEvent.Set();
+            return;
         }
-        else
+
+        WinRT.ComWrappersSupport.InitializeComWrappers();
+        Application.Start(parameters =>
         {
-            // start ProfileOptimization ( Multicore JIT )
-            ProfileOptimization.SetProfileRoot(Path.GetTempPath());
-            ProfileOptimization.StartProfile("ToraConHelper.JIT.profile");
-
-            // 多重起動防止用の名前付きイベント
-            using EventWaitHandle singleInstanceEvent = new(
-                false,
-                EventResetMode.AutoReset,
-                "ToraConHelper",
-                out var createdNew);
-
-            if (createdNew)
-            {
-                // 新規起動
-                var app = new App
-                {
-                    SingleInstanceEvent = singleInstanceEvent,
-                };
-                app.Run();
-            }
-            else
-            {
-                // 既存のウィンドウを表示
-                singleInstanceEvent.Set();
-            }
-        }
+            SynchronizationContext.SetSynchronizationContext(
+                new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
+            _ = new App(singleInstanceEvent, install);
+        });
     }
 }

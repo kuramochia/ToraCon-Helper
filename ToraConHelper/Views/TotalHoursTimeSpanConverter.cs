@@ -1,21 +1,10 @@
-﻿using System;
-using System.Globalization;
-using System.Windows.Data;
+using Microsoft.UI.Xaml.Data;
+using System;
 
 namespace ToraConHelper.Views;
 
-internal class TotalHoursTimeSpanConverter : IValueConverter
+public sealed class TotalHoursTimeSpanConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-    {
-        var ts = value as TimeSpan?;
-        if (ts == null) return string.Empty;
-
-        return $"{Math.Floor(ts.Value.TotalHours)}:{ts.Value.Minutes.ToString("00")}";
-    }
-
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
-    }
+    public object Convert(object value, Type targetType, object parameter, string language) => DisplayFormatting.Duration(value as TimeSpan?);
+    public object ConvertBack(object value, Type targetType, object parameter, string language) => throw new NotSupportedException();
 }

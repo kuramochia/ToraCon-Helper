@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using SCSSdkClient.Object;
 using ToraConHelper.Services.TelemetryActions;
+using ToraConHelper.Views;
 
 namespace ToraConHelper.ViewModels;
 
@@ -29,6 +30,9 @@ public partial class ViewModel
     }
 
     private void GameProcessDetector_GameProcessEnded(object sender, EventArgs e)
+        => Dispatch(ResetGameInfo);
+
+    private void ResetGameInfo()
     {
         // Game process has ended, reset some properties
         GameTime = null;
@@ -64,6 +68,11 @@ public partial class ViewModel
         if (lastRenderTimestamp + (500 * 1000) <= e.Telemetry.RenderTimestamp)
             lastRenderTimestamp = e.Telemetry.RenderTimestamp;
         else return;
+        Dispatch(() => UpdateGameInfo(e));
+    }
+
+    private void UpdateGameInfo(GameInfoUpdatedEventArgs e)
+    {
         Debug.WriteLine($"GameInfoAction_GameInfoUpdated: RenderTimestamp={e.Telemetry.RenderTimestamp}");
 
         GameTime = e.Telemetry.CommonValues.GameTime.Date;
@@ -102,13 +111,17 @@ public partial class ViewModel
 
     // ゲーム名
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NavigationDistanceText))]
     private string? gameName;
 
     [ObservableProperty]
     private string? truckName;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NavigationDistanceText))]
     private float? navigationDistance;
+
+    public string NavigationDistanceText => DisplayFormatting.Distance(NavigationDistance, GameName);
 
     [ObservableProperty]
     private TimeSpan? navigationTime;

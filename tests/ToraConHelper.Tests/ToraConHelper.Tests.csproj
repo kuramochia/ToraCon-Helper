@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\ToraConHelper\Services\SettingFileManager.cs" Link="Source\SettingFileManager.cs" />
+    <Compile Include="..\..\ToraConHelper\Services\SettingsFile.cs" Link="Source\SettingsFile.cs" />
+    <Compile Include="..\..\ToraConHelper\Services\Settings.cs" Link="Source\Settings.cs" />
+    <Compile Include="..\..\ToraConHelper\GameType.cs" Link="Source\GameType.cs" />
+    <Compile Include="..\..\ToraConHelper\ViewModels\BlinkerJoyStickType.cs" Link="Source\BlinkerJoyStickType.cs" />
+    <Compile Include="..\..\ToraConHelper\Views\DisplayFormatting.cs" Link="Source\DisplayFormatting.cs" />
+    <Compile Include="..\..\ToraConHelper\Views\WindowBounds.cs" Link="Source\WindowBounds.cs" />
+  </ItemGroup>
+</Project>

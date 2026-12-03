@@ -1,516 +1,433 @@
-﻿<Page
-    x:Class="ToraConHelper.Views.PowerToysPage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:system="clr-namespace:System;assembly=mscorlib"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:ToraConHelper.Views"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-    xmlns:viewmodels="clr-namespace:ToraConHelper.ViewModels"
-    Title="PowerToysPage"
-    d:DataContext="{d:DesignInstance viewmodels:ViewModel}"
-    d:DesignHeight="1000"
-    d:DesignWidth="800"
-    mc:Ignorable="d">
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:local="using:ToraConHelper.Views" xmlns:ui="using:CommunityToolkit.WinUI.Controls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="ToraConHelper.Views.PowerToysPage">
     <Page.Resources>
-        <Style
-            x:Key="switchTitleTextBlockStyle"
-            BasedOn="{StaticResource SubtitleTextBlockStyle}"
-            TargetType="TextBlock">
+        <local:DateTimeDisplayConverter x:Key="dateTimeConv" />
+        <Style x:Key="switchTitleTextBlockStyle" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
-        <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="TextBlock">
+        <Style x:Key="actionButtonLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
-        <Style BasedOn="{StaticResource {x:Type ListBox}}" TargetType="ListBox">
+        <Style TargetType="ListBox">
             <Setter Property="ItemContainerStyle">
                 <Setter.Value>
-                    <Style BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="{x:Type ListBoxItem}">
-                        <Setter Property="Focusable" Value="False" />
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="IsTabStop" Value="False" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                     </Style>
                 </Setter.Value>
             </Setter>
         </Style>
         <DataTemplate x:Key="profileTemplate">
-            <ui:CardAction Command="{Binding OpenFolderCommand}">
-                <StackPanel>
-                    <TextBlock Style="{DynamicResource BodyStrongTextBlockStyle}">
-                        <Run Text="{Binding DecodedName}" />
-                        <Run>(</Run>
-                        <Run Text="{Binding Name}" />
-                        <Run>)</Run>
-                    </TextBlock>
-                    <TextBlock Style="{DynamicResource BodyTextBlockStyle}">
-                        <Run>最終更新：</Run>
-                        <Run Text="{Binding LastWriteTime, StringFormat=yyyy年MM月dd日 HH:mm:ss}" />
-                    </TextBlock>
+            <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" IsClickEnabled="True" Click="ProfileCard_Click">
+                <StackPanel Spacing="10">
+                    <StackPanel>
+                        <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}">
+                            <Run Text="{Binding DecodedName}" />
+                            <Run>(</Run>
+                            <Run Text="{Binding Name}" />
+                            <Run>)</Run>
+                        </TextBlock>
+                        <TextBlock Style="{ThemeResource BodyTextBlockStyle}">
+                            <Run>最終更新：</Run>
+                            <Run Text="{Binding LastWriteTime, Converter={StaticResource dateTimeConv}, ConverterParameter='yyyy年MM月dd日 HH:mm:ss'}" />
+                        </TextBlock>
+                    </StackPanel>
                 </StackPanel>
-            </ui:CardAction>
+            </ui:SettingsCard>
         </DataTemplate>
-        <local:PowerToysNavigationDistanceConverter x:Key="distanceConv" />
-        <local:TotalHoursTimeSpanConverter x:Key="tsConv"/>
+        <local:TotalHoursTimeSpanConverter x:Key="tsConv" />
         <local:RemainingTimeWarningConverter x:Key="remainingTimeWarningConv" />
         <Style x:Key="remainingTimeTextBlockStyle" BasedOn="{StaticResource TitleTextBlockStyle}" TargetType="TextBlock">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource remainingTimeWarningConv}}"
-                             Value="{x:Static local:RemainingTimeWarning.Yellow}">
-                    <Setter Property="Foreground" Value="Yellow" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource remainingTimeWarningConv}}"
-                             Value="{x:Static local:RemainingTimeWarning.Red}">
-                    <Setter Property="Foreground" Value="Red" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
+            </Style>
+        <local:BooleanVisibilityConverter x:Key="boolVisibility" />
+        <local:InverseBooleanVisibilityConverter x:Key="inverseVisibility" />
+        <local:CountVisibilityConverter x:Key="countVisibility" />
+        <local:DepartureOpacityConverter x:Key="departureOpacity" />
+        <local:LateArrivalBrushConverter x:Key="lateArrivalBrush" />
+        <local:PercentageConverter x:Key="percentageConv" />
     </Page.Resources>
-
     <StackPanel>
-        <!--  ETS2  -->
-        <ui:CardExpander
-            Margin="10"
-            DataContext="{Binding Ets2}"
-            IsExpanded="False">
-            <ui:CardExpander.Header>
-                <DockPanel LastChildFill="True">
-                    <Button
-                        Margin="20,0"
-                        Command="{Binding OpenGameCommand}"
-                        DockPanel.Dock="Right">
+        <ui:SettingsExpander Margin="10" DataContext="{Binding Ets2}" IsExpanded="False">
+            <ui:SettingsExpander.Header>
+                <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Euro Truck Simulator 2" />
+            </ui:SettingsExpander.Header>
+            <ui:SettingsExpander.Content>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="20,0">
+                    <Button Margin="0" Command="{Binding OpenGameFolderCommand}">
                         <Button.Content>
-                            <TextBlock>
-                                <Run>ゲーム起動</Run>
-                                <ui:SymbolIcon Symbol="Games24" />
-                            </TextBlock>
-                        </Button.Content>
-                    </Button>
-                    <Button
-                        Margin="0,0"
-                        Command="{Binding OpenGameFolderCommand}"
-                        DockPanel.Dock="Right">
-                        <Button.Content>
-                            <TextBlock>
+                            <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                 <Run>ゲームフォルダ表示</Run>
-                                <ui:SymbolIcon Symbol="Share24" />
+                                <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                             </TextBlock>
                         </Button.Content>
                     </Button>
-                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Euro Truck Simulator 2" />
-                </DockPanel>
-            </ui:CardExpander.Header>
-            <StackPanel>
-                <ui:Card>
-                    <DockPanel LastChildFill="True">
-                        <Button
-                            Margin="20,0"
-                            Command="{Binding OpenGameDataFolderCommand}"
-                            DockPanel.Dock="Right">
-                            <Button.Content>
-                                <TextBlock>
-                                    <Run>表示</Run>
-                                    <ui:SymbolIcon Symbol="Share24" />
-                                </TextBlock>
-                            </Button.Content>
-                        </Button>
-                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
-                    </DockPanel>
-                    <ui:Card.Footer>
-                        <StackPanel>
-                            <TextBox Text="{Binding GameDataFolder}" />
-                            <WrapPanel Margin="0,10" Orientation="Horizontal">
-                                <WrapPanel.Resources>
-                                    <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="ui:Button">
+                    <Button Margin="0" Command="{Binding OpenGameCommand}">
+                        <Button.Content>
+                            <TextBlock Style="{StaticResource actionButtonLabelStyle}">
+                                <Run>ゲーム起動</Run>
+                                <Run Text=" &#xE7FC;" FontFamily="Segoe MDL2 Assets" />
+                            </TextBlock>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+            </ui:SettingsExpander.Content>
+            <ui:SettingsExpander.Items>
+                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16,14,0" BorderThickness="1" CornerRadius="4">
+                    <StackPanel Spacing="10">
+                        <Grid HorizontalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Margin="20,0" Command="{Binding OpenGameDataFolderCommand}" Grid.Column="1">
+                                <Button.Content>
+                                    <TextBlock Style="{StaticResource actionButtonLabelStyle}">
+                                        <Run>表示</Run>
+                                        <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
+                                    </TextBlock>
+                                </Button.Content>
+                            </Button>
+                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
+                        </Grid>
+                        <StackPanel HorizontalAlignment="Stretch">
+                            <TextBox Text="{Binding GameDataFolder, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="GameDataFolder" AutomationProperties.Name="データ フォルダ" />
+                            <ItemsControl Margin="0,10" HorizontalAlignment="Stretch">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <local:WrappingPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.Resources>
+                                    <Style TargetType="Button">
                                         <Setter Property="Margin" Value="0,5,20,5" />
                                         <Setter Property="Padding" Value="8" />
                                     </Style>
-                                </WrapPanel.Resources>
-                                <ui:Button Command="{Binding OpenGameLogCommand}">
+                                </ItemsControl.Resources>
+                                <Button Command="{Binding OpenGameLogCommand}">
                                     <Button.Content>
-                                        <TextBlock>
+                                        <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text=" game.log.txt 表示" />
-                                            <ui:SymbolIcon Symbol="Share24" />
+                                            <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                                         </TextBlock>
                                     </Button.Content>
-                                </ui:Button>
-                                <ui:Button Command="{Binding OpenGameConfigCommand}">
+                                </Button>
+                                <Button Command="{Binding OpenGameConfigCommand}">
                                     <Button.Content>
-                                        <TextBlock>
+                                        <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="config.cfg 表示" />
-                                            <ui:SymbolIcon Symbol="Share24" />
+                                            <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                                         </TextBlock>
                                     </Button.Content>
-                                </ui:Button>
-                                <ui:Button Command="{Binding OpenModFolderCommand}">
+                                </Button>
+                                <Button Command="{Binding OpenModFolderCommand}">
                                     <Button.Content>
-                                        <TextBlock>
+                                        <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="mod フォルダ表示" />
-                                            <ui:SymbolIcon Symbol="Share24" />
+                                            <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                                         </TextBlock>
                                     </Button.Content>
-                                </ui:Button>
-                            </WrapPanel>
+                                </Button>
+                            </ItemsControl>
                         </StackPanel>
-                    </ui:Card.Footer>
-                </ui:Card>
-                <ui:Card>
-                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
-                    <ui:Card.Footer>
+                    </StackPanel>
+                </ui:SettingsCard>
+                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
+                    <StackPanel Spacing="10" HorizontalAlignment="Stretch">
+                        <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding LocalProfiles}" />
-                    </ui:Card.Footer>
-                </ui:Card>
-                <ui:Card>
-                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
-                    <ui:Card.Footer>
+                    </StackPanel>
+                </ui:SettingsCard>
+                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
+                    <StackPanel Spacing="10">
+                        <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding SteamProfiles}" />
-                    </ui:Card.Footer>
-                </ui:Card>
-            </StackPanel>
-        </ui:CardExpander>
-
-        <!--  ATS  -->
-        <ui:CardExpander
-            Margin="10"
-            DataContext="{Binding Ats}"
-            IsExpanded="False">
-            <ui:CardExpander.Header>
-                <DockPanel LastChildFill="True">
-                    <Button
-                        Margin="20,0"
-                        Command="{Binding OpenGameCommand}"
-                        DockPanel.Dock="Right">
+                    </StackPanel>
+                </ui:SettingsCard>
+            </ui:SettingsExpander.Items>
+        </ui:SettingsExpander>
+        <ui:SettingsExpander Margin="10" DataContext="{Binding Ats}" IsExpanded="False">
+            <ui:SettingsExpander.Header>
+                <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="American Truck Simulator" />
+            </ui:SettingsExpander.Header>
+            <ui:SettingsExpander.Content>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="20,0">
+                    <Button Margin="0" Command="{Binding OpenGameFolderCommand}">
                         <Button.Content>
-                            <TextBlock>
-                                <Run>ゲーム起動</Run>
-                                <ui:SymbolIcon Symbol="Games24" />
-                            </TextBlock>
-                        </Button.Content>
-                    </Button>
-                    <Button
-                        Margin="0,0"
-                        Command="{Binding OpenGameFolderCommand}"
-                        DockPanel.Dock="Right">
-                        <Button.Content>
-                            <TextBlock>
+                            <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                 <Run>ゲームフォルダ表示</Run>
-                                <ui:SymbolIcon Symbol="Share24" />
+                                <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                             </TextBlock>
                         </Button.Content>
                     </Button>
-                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="American Truck Simulator" />
-                </DockPanel>
-            </ui:CardExpander.Header>
-            <StackPanel>
-                <ui:Card>
-                    <DockPanel LastChildFill="True">
-                        <Button
-                            Margin="20,0"
-                            Command="{Binding OpenGameDataFolderCommand}"
-                            DockPanel.Dock="Right">
-                            <Button.Content>
-                                <TextBlock>
-                                    <Run>表示</Run>
-                                    <ui:SymbolIcon Symbol="Share24" />
-                                </TextBlock>
-                            </Button.Content>
-                        </Button>
-                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
-                    </DockPanel>
-                    <ui:Card.Footer>
+                    <Button Margin="0" Command="{Binding OpenGameCommand}">
+                        <Button.Content>
+                            <TextBlock Style="{StaticResource actionButtonLabelStyle}">
+                                <Run>ゲーム起動</Run>
+                                <Run Text=" &#xE7FC;" FontFamily="Segoe MDL2 Assets" />
+                            </TextBlock>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+            </ui:SettingsExpander.Content>
+            <ui:SettingsExpander.Items>
+                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16,14,0" BorderThickness="1" CornerRadius="4">
+                    <StackPanel Spacing="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Margin="20,0" Command="{Binding OpenGameDataFolderCommand}" Grid.Column="1">
+                                <Button.Content>
+                                    <TextBlock Style="{StaticResource actionButtonLabelStyle}">
+                                        <Run>表示</Run>
+                                        <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
+                                    </TextBlock>
+                                </Button.Content>
+                            </Button>
+                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
+                        </Grid>
                         <StackPanel>
-                            <TextBox Text="{Binding GameDataFolder}" />
-                            <WrapPanel Margin="0,10" Orientation="Horizontal">
-                                <WrapPanel.Resources>
-                                    <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="ui:Button">
+                            <TextBox Text="{Binding GameDataFolder, Mode=TwoWay}" AutomationProperties.AutomationId="GameDataFolder" AutomationProperties.Name="データ フォルダ" />
+                            <ItemsControl Margin="0,10">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <local:WrappingPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.Resources>
+                                    <Style TargetType="Button">
                                         <Setter Property="Margin" Value="0,0,20,0" />
                                         <Setter Property="Padding" Value="10" />
                                     </Style>
-                                </WrapPanel.Resources>
-                                <ui:Button Command="{Binding OpenGameLogCommand}">
+                                </ItemsControl.Resources>
+                                <Button Command="{Binding OpenGameLogCommand}">
                                     <Button.Content>
-                                        <TextBlock>
+                                        <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text=" game.log.txt 表示" />
-                                            <ui:SymbolIcon Symbol="Share24" />
+                                            <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                                         </TextBlock>
                                     </Button.Content>
-                                </ui:Button>
-                                <ui:Button Command="{Binding OpenGameConfigCommand}">
+                                </Button>
+                                <Button Command="{Binding OpenGameConfigCommand}">
                                     <Button.Content>
-                                        <TextBlock>
+                                        <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="config.cfg 表示" />
-                                            <ui:SymbolIcon Symbol="Share24" />
+                                            <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                                         </TextBlock>
                                     </Button.Content>
-                                </ui:Button>
-                                <ui:Button Command="{Binding OpenModFolderCommand}">
+                                </Button>
+                                <Button Command="{Binding OpenModFolderCommand}">
                                     <Button.Content>
-                                        <TextBlock>
+                                        <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="mod フォルダ表示" />
-                                            <ui:SymbolIcon Symbol="Share24" />
+                                            <Run Text=" &#xE72D;" FontFamily="Segoe MDL2 Assets" />
                                         </TextBlock>
                                     </Button.Content>
-                                </ui:Button>
-                            </WrapPanel>
+                                </Button>
+                            </ItemsControl>
                         </StackPanel>
-                    </ui:Card.Footer>
-                </ui:Card>
-                <ui:Card>
-                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
-                    <ui:Card.Footer>
+                    </StackPanel>
+                </ui:SettingsCard>
+                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
+                    <StackPanel Spacing="10">
+                        <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding LocalProfiles}" />
-                    </ui:Card.Footer>
-                </ui:Card>
-                <ui:Card>
-                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
-                    <ui:Card.Footer>
+                    </StackPanel>
+                </ui:SettingsCard>
+                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
+                    <StackPanel Spacing="10">
+                        <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding SteamProfiles}" />
-                    </ui:Card.Footer>
-                </ui:Card>
-            </StackPanel>
-        </ui:CardExpander>
-
-        <ui:CardExpander
-            IsExpanded="True"
-            Margin="10">
-            <ui:CardExpander.Header>
-                <DockPanel LastChildFill="True">
-                    <TextBlock 
-                            Style="{DynamicResource TitleTextBlockStyle}" 
-                            Margin="20,0"
-                            DockPanel.Dock="Right" x:Name="realTimeTitleText"/>
-                    <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="Info" />
-                </DockPanel>
-            </ui:CardExpander.Header>
-            <StackPanel>
-                <ui:Card>
-                    <DockPanel LastChildFill="True">
-                        <TextBlock 
-                            Style="{DynamicResource TitleTextBlockStyle}" 
-                            Margin="20,0"
-                            DockPanel.Dock="Right"
-                            Text="{Binding Path=TruckName}"/>
-                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="車両" />
-                    </DockPanel>
-                    <ui:Card.Footer>
+                    </StackPanel>
+                </ui:SettingsCard>
+            </ui:SettingsExpander.Items>
+        </ui:SettingsExpander>
+        <ui:SettingsExpander IsExpanded="True" Margin="10">
+            <ui:SettingsExpander.Header>
+                <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Info" />
+            </ui:SettingsExpander.Header>
+            <ui:SettingsExpander.Content>
+                <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" x:Name="realTimeTitleText" />
+            </ui:SettingsExpander.Content>
+            <ui:SettingsExpander.Items>
+                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16" BorderThickness="1" CornerRadius="4">
+                    <StackPanel Spacing="10">
                         <Grid>
-                            <!-- Truck Job Info -->
-                            <StackPanel>
-                                <StackPanel.Style>
-                                    <Style TargetType="StackPanel">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsBusJob}" Value="True">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </StackPanel.Style>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock 
-                                        Style="{DynamicResource TitleTextBlockStyle}" 
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right">
-                                            <TextBlock.Text>
-                                                <MultiBinding Converter="{StaticResource distanceConv}">
-                                                    <Binding Path="NavigationDistance"/>
-                                                    <Binding Path="GameName"/>
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="移動距離" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock 
-                                                Style="{DynamicResource TitleTextBlockStyle}"
-                                                Margin="20,0"
-                                                DockPanel.Dock="Right"
-                                                Text="{Binding Path=NavigationTime, Converter={StaticResource tsConv}}"/>
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="所要時間" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock 
-                                        Style="{DynamicResource TitleTextBlockStyle}" 
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right"
-                                        TextWrapping="WrapWithOverflow"
-                                        Text="{Binding Path=CargoName}"/>
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="荷物" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock 
-                                            Style="{DynamicResource remainingTimeTextBlockStyle}" 
-                                            Margin="20,0"
-                                            DockPanel.Dock="Right"
-                                            Tag="{Binding Path=NextRestStopTime}"
-                                            Text="{Binding Path=NextRestStopTime, Converter={StaticResource tsConv}}"/>
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="休息まで" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock 
-                                            Style="{DynamicResource remainingTimeTextBlockStyle}" 
-                                            Margin="20,0"
-                                            DockPanel.Dock="Right"
-                                            Tag="{Binding Path=NextMandatoryBreakTime}"
-                                            Text="{Binding Path=NextMandatoryBreakTime, Converter={StaticResource tsConv}}"/>
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="法定休憩まで" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock
-                                        Style="{DynamicResource TitleTextBlockStyle}"
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right"
-                                        Text="{Binding GameTime, StringFormat={}{0:HH:mm}}" />
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
-                                    </DockPanel>
-                                </ui:Card>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" Text="{Binding Path=TruckName}" Grid.Column="1" />
+                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="車両" />
+                        </Grid>
+                        <Grid HorizontalAlignment="Stretch">
+                            <StackPanel Visibility="{Binding IsBusJob, Converter={StaticResource inverseVisibility}}" HorizontalAlignment="Stretch">
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" Grid.Column="1" Text="{Binding NavigationDistanceText}" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="移動距離" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" Text="{Binding Path=NavigationTime, Converter={StaticResource tsConv}}" Grid.Column="1" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="所要時間" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" TextWrapping="Wrap" Text="{Binding Path=CargoName}" Grid.Column="1" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="荷物" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource remainingTimeTextBlockStyle}" Margin="20,0" Tag="{Binding Path=NextRestStopTime}" Text="{Binding Path=NextRestStopTime, Converter={StaticResource tsConv}}" Grid.Column="1" Foreground="{Binding Path=NextRestStopTime, Converter={StaticResource remainingTimeWarningConv}}" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="休息まで" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource remainingTimeTextBlockStyle}" Margin="20,0" Tag="{Binding Path=NextMandatoryBreakTime}" Text="{Binding Path=NextMandatoryBreakTime, Converter={StaticResource tsConv}}" Grid.Column="1" Foreground="{Binding Path=NextMandatoryBreakTime, Converter={StaticResource remainingTimeWarningConv}}" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="法定休憩まで" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" Text="{Binding GameTime, Converter={StaticResource dateTimeConv}, ConverterParameter=HH:mm}" Grid.Column="1" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
                             </StackPanel>
-
-                            <!-- Bus Job Info -->
-                            <StackPanel>
-                                <StackPanel.Style>
-                                    <Style TargetType="StackPanel">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsBusJob}" Value="True">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </StackPanel.Style>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock
-                                            Margin="20,0"
-                                            DockPanel.Dock="Right"
-                                            Style="{DynamicResource TitleTextBlockStyle}"
-                                            Text="{Binding BusJobCurrentStage}" />
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="停留所" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock
-                                            Style="{DynamicResource TitleTextBlockStyle}"
-                                            Margin="20,0"
-                                            DockPanel.Dock="Right">
-                                            <TextBlock.Text>
-                                                <MultiBinding Converter="{StaticResource distanceConv}">
-                                                    <Binding Path="NavigationDistance" />
-                                                    <Binding Path="GameName" />
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="移動距離" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock
-                                            Style="{DynamicResource TitleTextBlockStyle}"
-                                            Margin="20,0"
-                                            DockPanel.Dock="Right"
-                                            Text="{Binding BusJobAverageSatisfaction, StringFormat={}{0:P0}}" />
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="満足度" />
-                                    </DockPanel>
-                                </ui:Card>
-                                <ui:Card>
-                                    <ui:Card.Style>
-                                        <Style TargetType="ui:Card">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding BusJobStages.Count}" Value="0">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </ui:Card.Style>
-                                    <ItemsControl ItemsSource="{Binding BusJobStages}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <Border
-                                                    Margin="2,4"
-                                                    Padding="8"
-                                                    BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
-                                                    BorderThickness="1"
-                                                    CornerRadius="4">
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="Auto" />
-                                                        </Grid.ColumnDefinitions>
-                                                        <TextBlock
-                                                            VerticalAlignment="Center"
-                                                            FontSize="20"
-                                                            Style="{DynamicResource BodyStrongTextBlockStyle}">
-                                                        <Run Text="{Binding SourceName, Mode=OneWay}" />
-                                                        <LineBreak />
-                                                        <Run Text=" → " />
-                                                        <Run Text="{Binding DestinationName, Mode=OneWay}" />
-                                                        </TextBlock>
-                                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
-                                                            <TextBlock
-                                                            HorizontalAlignment="Right"
-                                                            FontSize="20">
-                                                                <TextBlock.Style>
-                                                                    <Style BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
-                                                                        <Style.Triggers>
-                                                                            <DataTrigger Binding="{Binding ActualDepartureTime}" Value="{x:Null}">
-                                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                                            </DataTrigger>
-                                                                        </Style.Triggers>
-                                                                    </Style>
-                                                                </TextBlock.Style>
-                                                                <Run Text="残り時間 : " />
-                                                                <Run Text="{Binding TimeUntilPlannedArrival, Mode=OneWay}">
-                                                                    <Run.Style>
-                                                                        <Style TargetType="Run">
-                                                                            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
-                                                                            <Style.Triggers>
-                                                                                <DataTrigger Binding="{Binding IsPastPlannedArrival}" Value="True">
-                                                                                    <Setter Property="Foreground" Value="Red" />
-                                                                                </DataTrigger>
-                                                                            </Style.Triggers>
-                                                                        </Style>
-                                                                    </Run.Style>
-                                                                </Run>
+                            <StackPanel Visibility="{Binding IsBusJob, Converter={StaticResource boolVisibility}}" HorizontalAlignment="Stretch">
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Margin="20,0" Style="{ThemeResource TitleTextBlockStyle}" Text="{Binding BusJobCurrentStage}" Grid.Column="1" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="停留所" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" Grid.Column="1" Text="{Binding NavigationDistanceText}" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="移動距離" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" Text="{Binding BusJobAverageSatisfaction, Converter={StaticResource percentageConv}}" Grid.Column="1" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="満足度" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" Visibility="{Binding BusJobStages.Count, Converter={StaticResource countVisibility}}" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <ItemsControl ItemsSource="{Binding BusJobStages}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Margin="2,4" Padding="8" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock VerticalAlignment="Center" FontSize="20" Style="{ThemeResource BodyStrongTextBlockStyle}">
+                                                                <Run Text="{Binding SourceName, Mode=OneWay}" />
+                                                                <LineBreak />
+                                                                <Run Text=" → " />
+                                                                <Run Text="{Binding DestinationName, Mode=OneWay}" />
                                                             </TextBlock>
-                                                            <TextBlock
-                                                                HorizontalAlignment="Right"
-                                                                FontSize="20"
-                                                                Style="{DynamicResource BodyTextBlockStyle}">
-                                                                <Run Text="到着予定 : " />
-                                                                <Run Text="{Binding PlannedArrivalTime, Mode=OneWay}" />
-                                                            </TextBlock>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                </Border>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ui:Card>
-                                <ui:Card>
-                                    <DockPanel LastChildFill="True">
-                                        <TextBlock
-                                        Margin="20,0"
-                                        DockPanel.Dock="Right"
-                                        Style="{DynamicResource TitleTextBlockStyle}"
-                                        Text="{Binding GameTime, StringFormat={}{0:HH:mm}}" />
-                                        <TextBlock Style="{DynamicResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
-                                    </DockPanel>
-                                </ui:Card>
+                                                            <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                                                <TextBlock HorizontalAlignment="Right" FontSize="20" Opacity="{Binding ActualDepartureTime, Converter={StaticResource departureOpacity}}">
+                                                                    <Run Text="残り時間 : " />
+                                                                    <Run Text="{Binding TimeUntilPlannedArrival, Mode=OneWay}" Foreground="{Binding IsPastPlannedArrival, Converter={StaticResource lateArrivalBrush}}">
+                                                                    </Run>
+                                                                </TextBlock>
+                                                                <TextBlock HorizontalAlignment="Right" FontSize="20" Style="{ThemeResource BodyTextBlockStyle}">
+                                                                    <Run Text="到着予定 : " />
+                                                                    <Run Text="{Binding PlannedArrivalTime, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </ui:SettingsCard>
+                                <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Margin="20,0" Style="{ThemeResource TitleTextBlockStyle}" Text="{Binding GameTime, Converter={StaticResource dateTimeConv}, ConverterParameter=HH:mm}" Grid.Column="1" />
+                                            <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="ゲーム内時間" />
+                                        </Grid>
+                                    </StackPanel>
+                                </ui:SettingsCard>
                             </StackPanel>
                         </Grid>
-                    </ui:Card.Footer>
-                </ui:Card>
-            </StackPanel>
-        </ui:CardExpander>
+                    </StackPanel>
+                </ui:SettingsCard>
+            </ui:SettingsExpander.Items>
+        </ui:SettingsExpander>
     </StackPanel>
 </Page>

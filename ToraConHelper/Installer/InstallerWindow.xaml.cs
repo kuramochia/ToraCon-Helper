@@ -1,61 +1,53 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Threading;
+using ToraConHelper.Helpers;
+using ToraConHelper.Services;
+using Windows.Graphics;
 
 namespace ToraConHelper.Installer;
 
-/// <summary>
-/// InstallerWindow.xaml の相互作用ロジック
-/// </summary>
-public partial class InstallerWindow
+public partial class InstallerWindow : Window
 {
     private readonly InstallerWindowViewModel viewModel = new();
+    private bool started;
+    private bool installing = true;
+
     public InstallerWindow()
     {
         InitializeComponent();
-
-        DataContext = viewModel;
-
-        Loaded += InstallerWindow_Loaded;
-    }
-
-    private void InstallerWindow_Loaded(object sender, RoutedEventArgs e)
-    {
-        Wpf.Ui.Appearance.SystemThemeWatcher.Watch(
-            this,                                    // Window class
-            Wpf.Ui.Controls.WindowBackdropType.Mica, // Background type
-            true                                     // Whether to change accents automatically
-        );
-        Wpf.Ui.Appearance.ApplicationThemeManager.ApplySystemTheme();
-
-        _ = Task.Run(() =>
+        root.DataContext = viewModel;
+        SystemBackdrop = new MicaBackdrop();
+        AppWindow.Resize(new SizeInt32(800, 600));
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "icon.ico"));
+        AppWindow.Closing += (_, e) => e.Cancel = installing;
+        root.Loaded += async (_, _) =>
         {
-            var pluginInstaller = new PluginInstaller();
-            pluginInstaller.AddMessageFromInstaller += PluginInstaller_AddMessageFromInstaller;
-            pluginInstaller.InstallProcess();
-        });
+            if (started) return;
+            started = true;
+            var dispatcher = App.Current.Services.GetRequiredService<UiDispatcher>();
+            var installer = new PluginInstaller();
+            installer.AddMessageFromInstaller += (_, e) => dispatcher.Enqueue(() => viewModel.Message += e.Message + Environment.NewLine);
+            try { await Task.Run(() => installer.InstallProcess()); }
+            finally
+            {
+                installing = false;
+                closeButton.IsEnabled = true;
+            }
+        };
     }
 
-    private void PluginInstaller_AddMessageFromInstaller(object sender, AddMessageEventArgs e)
-    {
-        this.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
-        {
-            viewModel.Message += $"{e.Message}{Environment.NewLine}";
-        }));
-    }
-
-    private void closeButton_Click(object sender, RoutedEventArgs e) => Close();
-
-    private void pluginFolderButton_Click(object sender, RoutedEventArgs e)
-        => Process.Start(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Path.GetDirectoryName(PluginInstaller.SourcePath)));
+    private void CloseButton_Click(object sender, RoutedEventArgs args) => Close();
+    private void PluginFolderButton_Click(object sender, RoutedEventArgs args) =>
+        ShellHelper.Open(Path.Combine(AppContext.BaseDirectory, Path.GetDirectoryName(PluginInstaller.SourcePath)!));
 }
 
 public partial class InstallerWindowViewModel : ObservableObject
 {
     [ObservableProperty]
-    private string message = string.Empty;
+    private string message = "";
 }

@@ -14,13 +14,17 @@ ETS2/ATS の [Telemetry SDK](https://modding.scssoft.com/wiki/Documentation/Engi
 
 
 ## 動作要件
-* Microsoft Windows 10 / 11 x64 
-* .NET Framework 4.8 または 4.8.1
-    * 今サポートされている OS ならプリインストールされています。
+* Microsoft Windows 10 version 2004 (build 19041) 以降 / Windows 11、x64
+    * アプリの技術的な最低要件です。OS 自体のサポート期間とは異なります。
+* Windows App SDK 2.7 ランタイム
+    * MSIX のフレームワーク依存関係として配布します。
+* .NET 10 ランタイムはアプリに同梱します。.NET Framework 4.8 は不要です。
 * ETS2 / ATS
     * Telemetry DLL が x64 版のみ提供しているので、x86 でゲームされている方は利用できません。
 
 ## セットアップ方法
+このブランチは Windows App SDK / WinUI 3 への移行版です。Microsoft Store の公開版とは異なる場合があります。開発版の起動方法は[開発・ビルド](#開発ビルド)を参照してください。
+
 1. 下記のリンクをクリックし、Microsoft Store から ToraCon-Helper をダウンロード、インストールしてください。
 
 <a href="https://apps.microsoft.com/detail/9n2vdmrmjw1s?referrer=appbadge&mode=direct">
@@ -34,11 +38,15 @@ ETS2/ATS の [Telemetry SDK](https://modding.scssoft.com/wiki/Documentation/Engi
 
 ![](images/TelemetryDllInstallDialog.png)
 
+上の確認ダイアログ画像は旧 WPF 版の参考画像です。WinUI 3 版は標準の ContentDialog で同じ確認を行います。UAC をキャンセルしても、本体は引き続き利用できます。
+
 4. Telemetry DLL のインストールプロセスは、次のようなウィンドウが表示されます。エラーが無ければ、DLL のコピーは終了です。右下の「閉じる」ボタンで閉じてください。
   * もし、__「エラーが発生しました」__ と表示された場合は、表示内容と一緒に [Issues](https://github.com/kuramochia/ToraCon-Helper/issues) へお願いします。
   * Telemetry DLL を手動でインストールする場合は、「プラグインを手動でコピー」ボタンを押し、表示された `ToraCon-scs-telemetry.dll` を ETS2/ATS のインストールフォルダ (例: Euro Truck Simulator 2\bin\win_x64\plugins) にコピーしてください。
   
 ![](images/TelemetryDllInstallWindow.png)
+
+上の導入画面は WinUI 3 版です。ゲーム未導入の環境で取得したため、DLL のコピー結果は含みません。
 
 5. アプリ本体は次のような画面が表示されます。
 
@@ -46,6 +54,10 @@ ETS2/ATS の [Telemetry SDK](https://modding.scssoft.com/wiki/Documentation/Engi
 
 ## アプリの設定
 設定を変更すると、`MyDocuments¥ToraCon-Helper` フォルダに `ToraCon-Helper_Settings.json` を出力します。
+
+旧版の JSON 設定（v1 / v2）、ゲームデータフォルダ、最後に表示したページを引き継ぎます。v1 の旧プロパティ名を変換するときは、元ファイルを `.bak` に退避します。破損した設定を初期値で上書きせず、エラーを表示します。
+
+ウィンドウ位置・サイズは `ToraCon-Helper_Window.json` に保存します。最小サイズは 480 × 320 DIPs です。初回のみ、同じアプリの旧 `user.config` を LocalAppData および MSIX の LocalCache 内から読み込みます。旧ファイルは削除せず、新形式が既にある場合はそちらを優先します。DPI を考慮し、保存先のモニターがなくなった場合は利用可能な作業領域へ補正します。
 
 ### 全体設定
 #### テレメトリー動作
@@ -151,6 +163,11 @@ ETS2/ATS の [Telemetry SDK](https://modding.scssoft.com/wiki/Documentation/Engi
 ETS2/ATS のいろんなフォルダ・ファイルを簡単に閲覧・起動できるページを用意しました。
 
 ![](images/appPowerToyPageImage.png)
+
+画像のデータフォルダは表示例です。
+
+次のゲーム内情報とバス情報の画像は、表示確認用の模擬テレメトリーで取得した WinUI 3 版の画面です。
+
 ![ゲーム内情報](images/game_info.png)
 
 ### PowerToys ページでできること
@@ -185,6 +202,61 @@ PowerToys ページの Info は、バスジョブの情報表示にも対応し�
 * ゲーム内時間
 
 ![バスジョブの情報表示](images/bus_info.png)
+
+## 開発・ビルド
+
+* Visual Studio 2026、WinUI / MSIX および C++ デスクトップ開発ツール（MSVC v145）
+* Windows SDK 10.0.26100.0
+* .NET 10 をターゲットにできる .NET SDK（この移行では SDK 11.0.100 でもビルド・実行を確認）
+
+UI は標準 WinUI 3 と次のライブラリを使います。WPF-UI / Windows Forms は使用しません。
+
+| ライブラリ | バージョン | 用途 |
+| --- | --- | --- |
+| Microsoft.WindowsAppSDK | 2.7.0 | WinUI 3、AppWindow、ContentDialog |
+| CommunityToolkit.WinUI.Controls.SettingsControls | 8.2.251219 | SettingsCard / SettingsExpander |
+| H.NotifyIcon.WinUI | 2.4.1 | トレイアイコン、表示 / PowerToys / 終了メニュー |
+
+WPF の Card.Footer、MultiBinding、トリガー、IsChecked はそのまま利用できないため、カード内の縦配置、表示用プロパティ・コンバーター、IsOn と明示的な TwoWay バインディングへ移植しています。H.NotifyIcon のネイティブメニュー変換では MenuFlyoutItem の Click ハンドラーが転送されないため、各項目を ICommand で接続しています。トレイの自動効率モードは無効にし、非表示中もテレメトリーを処理します。上記の組合せは、依存バージョンの下限確認だけでなく、実際の MSIX 起動・入力操作でも確認しています。
+
+参考: [Microsoft の WPF 移行ガイド](https://learn.microsoft.com/windows/apps/windows-app-sdk/migrate-to-windows-app-sdk/wpf-patterns-winui3)、[SettingsCard](https://learn.microsoft.com/dotnet/communitytoolkit/windows/settingscontrols/settingscard)、[SettingsExpander](https://learn.microsoft.com/dotnet/communitytoolkit/windows/settingscontrols/settingsexpander)、[H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon)。
+
+### Visual Studio からデバッグ実行
+
+ソリューション構成を `Debug | x64` にし、`ToraConHelper` をスタートアップ プロジェクトに設定して F5 を押します。本体は MSIX に配置せずに起動するため、x64 の Windows App Runtime 2.7 が必要ですが、署名証明書や開発者モードは不要です。MSIX の動作確認は、以下の Release ビルドと開発用登録を使用してください。
+
+### MSIX のビルドと実行
+
+Developer PowerShell for VS から実行します。ソリューションの Release ビルドで、同梱する x64 ネイティブプラグインも生成します。
+
+```powershell
+msbuild .\ToraCon-Helper.sln /restore /p:Configuration=Release /p:Platform=x64 /p:AppxPackageSigningEnabled=false /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never
+dotnet test .\tests\ToraConHelper.Tests\ToraConHelper.Tests.csproj --configuration Release
+```
+
+WAP の復元では、UAP をターゲットとする包装プロジェクトに対して NU1701 / NU1702 の互換性警告が出る場合があります。本体は `net10.0-windows10.0.26100.0` のフルトラストアプリであり、UWP への移植ではありません。C# SDK は引き続き `netstandard2.0` ですが、WAP が参照先にも `win-x64` を指定して発行するため、その復元ターゲットも用意しています。
+
+開発者モードが有効で、Windows App SDK / VCLibs の依存パッケージが導入済みの場合、署名せずに Release のレイアウトを開発用登録できます。
+
+```powershell
+Add-AppxPackage -Register (Resolve-Path .\ToraConHelperWap\bin\x64\Release\AppxManifest.xml)
+& "$env:LOCALAPPDATA\Microsoft\WindowsApps\ToraConHelper_installer.exe"
+```
+
+エイリアス名に `installer` を含みますが、引数なしは通常起動です。`-install` は DLL 導入を実行するため、画面確認だけを目的に付けないでください。通常は本体の確認ダイアログから、UAC 承認後に別プロセスを起動します。
+
+上のビルドコマンドが作る MSIX は未署名です。一般配布には適切な署名または Store での処理が必要です。既存の Store Identity / Application Id / スタートアップ TaskId / 実行エイリアスは維持しています。Debug の登録で VCLibs Debug の依存不足になる場合は、対応する Visual Studio の開発コンポーネントを導入するか、Release 構成で確認してください。
+
+### 移行時の検証状況
+
+* 設定 v1 / v2、全設定のラウンドトリップ、破損・保存失敗時の元データ保護、旧ウィンドウ座標の読込、表示単位・警告境界の自動テスト 25 件に合格。
+* x64 Debug 本体、Release ソリューションおよび MSIX のビルドを確認。
+* 実際の MSIX で全ページ、幅 480・高さ 320 DIPs の最小サイズ、狭い幅での折り返し、トグル / Slider / enum・数値 ComboBox / データフォルダの保存、プロファイル表示を確認。Home 32 個・PowerToys 2 個の入力バインディングは旧版と照合。
+* トレイ起動優先、最小化起動、閉じて格納、二重起動時の復帰、終了要求、導入モードと本体の独立起動を確認。
+* H.NotifyIcon の通知ウィンドウへのダブルクリック通知と、実際のネイティブメニューの「表示」「PowerToys を表示」「終了」を確認。
+* 模擬共有メモリー入力で ATS の mile 表示、24 時間を超える時間、休息警告、バスの表示切替・停留所・超過表示、トレイ格納中の更新を確認。実ゲームや実機での合格を意味しません。
+
+配布前の追加確認: HORI 実機と ETS2 / ATS での各入力、実ゲームへの昇格 DLL コピーと UAC 拒否、Windows 10、複数モニター / 150%・200% DPI、ライト / ハイコントラスト、署名済み旧版からの MSIX 上書き更新とスタートアップ状態の保持、.NET ランタイム未導入のクリーン環境。今回の端末ではこれらを一括検証していません。
 
 ## バグを発見した
 [Issues](https://github.com/kuramochia/ToraCon-Helper/issues) をお願いします。

@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
-using System.Windows.Controls;
+using Microsoft.UI.Xaml.Controls;
+using System;
 using ToraConHelper.ViewModels;
 
 namespace ToraConHelper.Views;
@@ -9,6 +10,7 @@ namespace ToraConHelper.Views;
 /// </summary>
 public partial class HomePage : Page
 {
+    public BlinkerJoyStickType[] BlinkerJoyStickTypes { get; } = Enum.GetValues<BlinkerJoyStickType>();
     public HomePage(ViewModel viewModel)
     {
         InitializeComponent();

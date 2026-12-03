@@ -1,97 +1,136 @@
-﻿using System;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using System;
 using System.ComponentModel;
-using System.Windows.Threading;
+using System.Linq;
 using ToraConHelper.ViewModels;
 using ToraConHelper.Views;
-using Wpf.Ui.Abstractions;
 
 namespace ToraConHelper;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
-public partial class MainWindow
+public partial class MainWindow : Window
 {
     private readonly ViewModel viewModel;
+    private readonly MainWindowViewModel shellViewModel;
+    private readonly WindowPositionSettings position;
+    private readonly DispatcherTimer saveTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private bool exitRequested;
+    private bool initialized;
 
-    private WindowPositionSettings windowPositionSettings;
-
-    private DispatcherTimer stateSaveTimer = new() { Interval = TimeSpan.FromSeconds(1) };
-
-    public MainWindow(ViewModel viewModel, MainWindowViewModel mainWindowViewModel, INavigationViewPageProvider navigationViewPageProvider)
+    public MainWindow(ViewModel viewModel, MainWindowViewModel mainWindowViewModel)
     {
         InitializeComponent();
-        windowPositionSettings = new(this);
         this.viewModel = viewModel;
-        DataContext = mainWindowViewModel;
-
-        navigationView.SetPageProviderService(navigationViewPageProvider);
-
-        stateSaveTimer.Tick += async (sender, args) =>
+        shellViewModel = mainWindowViewModel;
+        root.DataContext = mainWindowViewModel;
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(titleBar);
+        SystemBackdrop = new MicaBackdrop();
+        AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "icon.ico"));
+        UpdateMinimumSize();
+        position = new WindowPositionSettings(this);
+        position.LoadWindowState();
+        AppWindow.Changed += (_, e) =>
         {
-            stateSaveTimer.Stop();
-            if (IsLoaded && WindowState != System.Windows.WindowState.Minimized)
-            {
-                Width = ActualWidth;
-                Height = ActualHeight;
-                UpdateLayout();
-                await windowPositionSettings.SaveWindowStateAsync();
-            }
+            if (initialized && (e.DidPositionChange || e.DidSizeChange)) saveTimer.Start();
         };
-
-        SourceInitialized += (sender, args) => windowPositionSettings.LoadWindowState();
-        SizeChanged += (sender, args) => { if (!stateSaveTimer.IsEnabled) stateSaveTimer.Start(); };
-        LocationChanged += (sender, args) => { if (!stateSaveTimer.IsEnabled) stateSaveTimer.Start(); };
-
-        Loaded += (sender, args) =>
+        saveTimer.Tick += (_, _) => { saveTimer.Stop(); position.SaveWindowState(); };
+        AppWindow.Closing += (_, e) =>
         {
-            Wpf.Ui.Appearance.SystemThemeWatcher.Watch(
-                this,                                    // Window class
-                Wpf.Ui.Controls.WindowBackdropType.Mica, // Background type
-                true                                     // Whether to change accents automatically
-            );
-            Wpf.Ui.Appearance.ApplicationThemeManager.ApplySystemTheme();
-
-            // 最後に表示した Page を保存
-            navigationView.Navigated += (sender, args) => viewModel.LastShownPage = args.Page.GetType().Name;
-
-            viewModel.LastShownPage ??= "HomePage";
-            navigationView.Navigate(viewModel.LastShownPage);
+            if (exitRequested) return;
+            e.Cancel = true;
+            if (viewModel.GoToTasktrayOnAppClose) AppWindow.Hide();
+            else App.Current.Shutdown();
         };
-
-        if (!viewModel.TaskTrayOnStart)
+        root.Loaded += async (_, _) =>
         {
-            this.Show();
-            WindowState = viewModel.MinimizeOnStart ? System.Windows.WindowState.Minimized : System.Windows.WindowState.Normal;
-        }
-
-        mainWindowViewModel.PropertyChanged += async (sender, args) =>
-        {
-            if (args.PropertyName == nameof(MainWindowViewModel.IsRunning))
-            {
-                await Dispatcher.InvokeAsync(() =>
-                {
-                    // Taskbar の オーバーレイアイコン表示切り替え
-                    taskbarItemInfo.Overlay = mainWindowViewModel.IsRunning ? (System.Windows.Media.ImageSource)FindResource("RunningOverlayIcon") : null;
-                });
-            }
+            if (initialized) return;
+            initialized = true;
+            root.XamlRoot.Changed += OnXamlRootChanged;
+            UpdateMinimumSize();
+            Navigate(viewModel.LastShownPage ?? nameof(HomePage));
+            UpdateRunningState();
+            await App.Current.CheckTelemetryDllAsync(root);
         };
+        shellViewModel.PropertyChanged += OnShellPropertyChanged;
     }
 
-    public void ShowHomePage() => navigationView.Navigate("HomePage");
-    public void ShowPowerToysPage() => navigationView.Navigate("PowerToysPage");
-
-    protected override void OnClosing(CancelEventArgs e)
+    public void Start()
     {
-        if (viewModel.GoToTasktrayOnAppClose)
+        // Showing AppWindow initializes XamlRoot even when startup should remain hidden.
+        AppWindow.Show(false);
+        if (viewModel.TaskTrayOnStart) AppWindow.Hide();
+        else if (viewModel.MinimizeOnStart && AppWindow.Presenter is OverlappedPresenter presenter) presenter.Minimize();
+        else Activate();
+    }
+
+    public void ShowWindow()
+    {
+        if (AppWindow.Presenter is OverlappedPresenter presenter && presenter.State == OverlappedPresenterState.Minimized)
+            presenter.Restore();
+        AppWindow.Show();
+        Activate();
+    }
+
+    public void ShowPowerToysPage() => Navigate(nameof(PowerToysPage));
+
+    private void Navigate(string page)
+    {
+        var items = navigationView.MenuItems.Concat(navigationView.FooterMenuItems).OfType<NavigationViewItem>();
+        navigationView.SelectedItem = items.FirstOrDefault(item => Equals(item.Tag, page)) ?? items.First();
+    }
+
+    private void NavigationView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        if (args.SelectedItemContainer?.Tag is not string page) return;
+        var services = App.Current.Services;
+        pageContent.Content = page switch
         {
-            e.Cancel = true;
-            Hide();
-            ShowInTaskbar = false;
-        }
-        else
-        {
-            base.OnClosing(e);
-        }
+            nameof(PowerToysPage) => services.GetRequiredService<PowerToysPage>(),
+            nameof(AboutPage) => services.GetRequiredService<AboutPage>(),
+            _ => services.GetRequiredService<HomePage>(),
+        };
+        viewModel.LastShownPage = page;
+    }
+
+    private void OnShellPropertyChanged(object? sender, PropertyChangedEventArgs args)
+    {
+        if (args.PropertyName == nameof(MainWindowViewModel.IsRunning)) UpdateRunningState();
+    }
+
+    private void OnXamlRootChanged(XamlRoot sender, XamlRootChangedEventArgs args) => UpdateMinimumSize();
+
+    private void UpdateMinimumSize()
+    {
+        if (AppWindow.Presenter is not OverlappedPresenter presenter) return;
+        var scale = root.XamlRoot?.RasterizationScale ??
+            NativeWindow.GetDpiForWindow(WinRT.Interop.WindowNative.GetWindowHandle(this)) / 96d;
+        var width = (int)Math.Ceiling(480 * scale);
+        var height = (int)Math.Ceiling(320 * scale);
+        if (presenter.PreferredMinimumWidth != width) presenter.PreferredMinimumWidth = width;
+        if (presenter.PreferredMinimumHeight != height) presenter.PreferredMinimumHeight = height;
+    }
+
+    private void UpdateRunningState()
+    {
+        var running = shellViewModel.IsRunning;
+        runningIcon.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
+        titleIcon.Visibility = running ? Visibility.Collapsed : Visibility.Visible;
+        if (running) titleText.Foreground = (Brush)Application.Current.Resources["AccentTextFillColorPrimaryBrush"];
+        else titleText.ClearValue(TextBlock.ForegroundProperty);
+        NativeWindow.SetRunningOverlay(WinRT.Interop.WindowNative.GetWindowHandle(this), running);
+    }
+
+    internal void CloseForExit()
+    {
+        exitRequested = true;
+        saveTimer.Stop();
+        if (root.XamlRoot != null) root.XamlRoot.Changed -= OnXamlRootChanged;
+        shellViewModel.PropertyChanged -= OnShellPropertyChanged;
+        try { position.SaveWindowState(); }
+        finally { Close(); }
     }
 }

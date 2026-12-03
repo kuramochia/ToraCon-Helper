@@ -18,6 +18,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ToraConHelper", "ToraConHel
 EndProject
 Project("{C7167F0D-BC9F-4E6E-AFE1-012C56B48DB5}") = "ToraConHelperWap", "ToraConHelperWap\ToraConHelperWap.wapproj", "{3AA8928A-5E59-4861-AFB6-0313BA60EE67}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToraConHelper.Tests", "tests\ToraConHelper.Tests\ToraConHelper.Tests.csproj", "{EB4531A7-2CB2-4B08-BF4A-010305BA672C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -43,9 +47,16 @@ Global
 		{3AA8928A-5E59-4861-AFB6-0313BA60EE67}.Release|x64.ActiveCfg = Release|x64
 		{3AA8928A-5E59-4861-AFB6-0313BA60EE67}.Release|x64.Build.0 = Release|x64
 		{3AA8928A-5E59-4861-AFB6-0313BA60EE67}.Release|x64.Deploy.0 = Release|x64
+		{EB4531A7-2CB2-4B08-BF4A-010305BA672C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EB4531A7-2CB2-4B08-BF4A-010305BA672C}.Debug|x64.Build.0 = Debug|Any CPU
+		{EB4531A7-2CB2-4B08-BF4A-010305BA672C}.Release|x64.ActiveCfg = Release|Any CPU
+		{EB4531A7-2CB2-4B08-BF4A-010305BA672C}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{EB4531A7-2CB2-4B08-BF4A-010305BA672C} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4B2E65EC-1708-4296-924E-8AC008364FBF}

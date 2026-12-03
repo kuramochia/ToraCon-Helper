@@ -26,7 +26,11 @@ public class SettingFileManager : ISettingFileManager
         }
     };
 
-    private string FilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "ToraCon-Helper", SettingFileName);
+    private readonly string FilePath;
+
+    public SettingFileManager() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "ToraCon-Helper", SettingFileName)) { }
+
+    internal SettingFileManager(string filePath) => FilePath = filePath;
 
     public Settings Load()
     {
@@ -35,13 +39,15 @@ public class SettingFileManager : ISettingFileManager
             return new Settings();
         }
         var json = File.ReadAllText(FilePath);
-        var settings = JsonSerializer.Deserialize<Settings>(json, jsonSerializeOptions)!;
+        var settings = JsonSerializer.Deserialize<Settings>(json, jsonSerializeOptions)
+            ?? throw new JsonException("Settings must not be null.");
 
         // Migration v1 -> v2
         if (settings.SchemeVersion < CurrentSettingsVersion)
         {
             var migratedv2Json = Migratejson_v1_to_v2(json);
             settings = JsonSerializer.Deserialize<Settings>(migratedv2Json, jsonSerializeOptions)!;
+            if (!File.Exists(FilePath + ".bak")) File.Copy(FilePath, FilePath + ".bak");
             Save(settings); // バージョンアップした設定はすぐに保存しておく
         }
         return settings;
@@ -50,9 +56,8 @@ public class SettingFileManager : ISettingFileManager
     public void Save(Settings settings)
     {
         settings.SchemeVersion = CurrentSettingsVersion;
-        if (!Directory.Exists(Path.GetDirectoryName(FilePath))) Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
         var json = JsonSerializer.Serialize(settings, jsonSerializeOptions);
-        File.WriteAllText(FilePath, json);
+        SettingsFile.Write(FilePath, json);
     }
 
     #region Migration v1 -> v2
@@ -108,7 +113,8 @@ public class SettingFileManager : ISettingFileManager
                 }
             }
 
-            migratedProperties["Version"] = JsonSerializer.SerializeToElement(CurrentSettingsVersion);
+            migratedProperties.Remove("Version");
+            migratedProperties["SchemeVersion"] = JsonSerializer.SerializeToElement(CurrentSettingsVersion);
             return JsonSerializer.Serialize(migratedProperties);
         }
         catch (JsonException)
@@ -120,7 +126,7 @@ public class SettingFileManager : ISettingFileManager
     private static bool TryGetSettingsVersion(JsonElement rootElement, out int version)
     {
         version = 0;
-        if (!rootElement.TryGetProperty("Version", out var versionProperty) ||
+        if ((!rootElement.TryGetProperty("SchemeVersion", out var versionProperty) && !rootElement.TryGetProperty("Version", out versionProperty)) ||
             versionProperty.ValueKind != JsonValueKind.Number ||
             !versionProperty.TryGetInt32(out var parsedVersion))
         {

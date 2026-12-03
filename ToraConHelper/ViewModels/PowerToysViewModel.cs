@@ -29,12 +29,12 @@ public partial class PowerToysViewModel : ObservableObject, IDisposable
         gameUri = PowerToysHelper.GetGameRunUri(gameType)!;
     }
 
-    private void GameProcessDetector_GameProcessEnded(object sender, EventArgs e) => ReloadProfiles();
+    private void GameProcessDetector_GameProcessEnded(object sender, EventArgs e) => parentViewModel.Dispatch(ReloadProfiles);
 
     public void Dispose() => gameProcessDetector.GameProcessEnded -= GameProcessDetector_GameProcessEnded;
 
     [RelayCommand(CanExecute = nameof(CanOpenGameFolder))]
-    private void OpenGame() => Process.Start(gameUri.ToString());
+    private void OpenGame() => ShellHelper.Open(gameUri.ToString());
 
     [ObservableProperty]
     private string? gameDataFolder;
@@ -57,14 +57,14 @@ public partial class PowerToysViewModel : ObservableObject, IDisposable
     private void OpenGameFolder()
     {
         var gamePath = SteamHelper.GetGameFolder(gameType);
-        if (gamePath != null) Process.Start(SteamHelper.GetExePath(gamePath));
+        if (gamePath != null) ShellHelper.Open(SteamHelper.GetExePath(gamePath));
     }
     private bool CanOpenGameFolder() => SteamHelper.GetGameFolder(gameType) != null;
     #endregion
 
     #region OpenGameDataFolder
     [RelayCommand(CanExecute = nameof(CanOpenGameDataFolder))]
-    private void OpenGameDataFolder() => Process.Start(GameDataFolder);
+    private void OpenGameDataFolder() => ShellHelper.Open(GameDataFolder!);
 
     private bool CanOpenGameDataFolder() => GameDataFolder != null && Directory.Exists(GameDataFolder);
     #endregion
@@ -72,7 +72,7 @@ public partial class PowerToysViewModel : ObservableObject, IDisposable
     #region OpenGameLog
     private const string GAMELOG_FILE = "game.log.txt";
     [RelayCommand(CanExecute = nameof(CanOpenGameLog))]
-    private void OpenGameLog() => Process.Start(Path.Combine(GameDataFolder, GAMELOG_FILE));
+    private void OpenGameLog() => ShellHelper.Open(Path.Combine(GameDataFolder!, GAMELOG_FILE));
 
     private bool CanOpenGameLog() => GameDataFolder != null && File.Exists(Path.Combine(GameDataFolder, GAMELOG_FILE));
     #endregion
@@ -80,7 +80,7 @@ public partial class PowerToysViewModel : ObservableObject, IDisposable
     #region OpenConfig
     private const string CONFIG_FILE = "config.cfg";
     [RelayCommand(CanExecute = nameof(CanOpenGameConfig))]
-    private void OpenGameConfig() => Process.Start(Path.Combine(GameDataFolder, CONFIG_FILE));
+    private void OpenGameConfig() => ShellHelper.Open(Path.Combine(GameDataFolder!, CONFIG_FILE));
 
     private bool CanOpenGameConfig() => GameDataFolder != null && File.Exists(Path.Combine(GameDataFolder, CONFIG_FILE));
     #endregion
@@ -88,7 +88,7 @@ public partial class PowerToysViewModel : ObservableObject, IDisposable
     #region OpenModFolder
     private const string MOD_FOLDER = "mod";
     [RelayCommand(CanExecute = nameof(CanOpenModFolder))]
-    private void OpenModFolder() => Process.Start(Path.Combine(GameDataFolder, MOD_FOLDER));
+    private void OpenModFolder() => ShellHelper.Open(Path.Combine(GameDataFolder!, MOD_FOLDER));
 
     private bool CanOpenModFolder() => GameDataFolder != null && Directory.Exists(Path.Combine(GameDataFolder, MOD_FOLDER));
     #endregion
@@ -188,11 +188,12 @@ public partial class ProfileFolderData : ObservableObject
     {
         try
         {
-            Process.Start(FullName);
+            ShellHelper.Open(FullName!);
         }
-        catch
+        catch (System.ComponentModel.Win32Exception ex)
         {
-            // nop
+            Debug.WriteLine(ex);
+            NativeWindow.ShowError(ex.Message);
         }
     }
 }
