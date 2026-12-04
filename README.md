@@ -57,7 +57,7 @@ ETS2/ATS の [Telemetry SDK](https://modding.scssoft.com/wiki/Documentation/Engi
 
 旧版の JSON 設定（v1 / v2）、ゲームデータフォルダ、最後に表示したページを引き継ぎます。v1 の旧プロパティ名を変換するときは、元ファイルを `.bak` に退避します。破損した設定を初期値で上書きせず、エラーを表示します。
 
-ウィンドウ位置・サイズは `ToraCon-Helper_Window.json` に保存します。最小サイズは 480 × 320 DIPs です。初回のみ、同じアプリの旧 `user.config` を LocalAppData および MSIX の LocalCache 内から読み込みます。旧ファイルは削除せず、新形式が既にある場合はそちらを優先します。DPI を考慮し、保存先のモニターがなくなった場合は利用可能な作業領域へ補正します。
+ウィンドウ位置・サイズは `ToraCon-Helper_Window.json` に保存します。最小サイズは 480 × 320 DIPs です。DPI を考慮し、保存先のモニターがなくなった場合は利用可能な作業領域へ補正します。
 
 ### 全体設定
 #### テレメトリー動作

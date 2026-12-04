@@ -1,11 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text.Json;
 using Windows.Graphics;
 
@@ -25,18 +21,6 @@ public sealed class WindowPositionSettings
         if (File.Exists(filePath))
             bounds = JsonSerializer.Deserialize<WindowBounds>(File.ReadAllText(filePath))
                 ?? throw new JsonException("Window settings must not be null.");
-        else
-        {
-            var legacy = LegacyFiles().Where(File.Exists).OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault();
-            if (legacy != null)
-            {
-                bounds = WindowBounds.ReadLegacy(File.ReadAllText(legacy));
-                if (bounds != null)
-                {
-                    Services.SettingsFile.Write(filePath, JsonSerializer.Serialize(bounds));
-                }
-            }
-        }
 
         var handle = WinRT.Interop.WindowNative.GetWindowHandle(window);
         var scale = NativeWindow.GetDpiForWindow(handle) / 96d;
@@ -73,30 +57,4 @@ public sealed class WindowPositionSettings
         bounds.Validate();
         Services.SettingsFile.Write(filePath, JsonSerializer.Serialize(bounds));
     }
-
-    private static IEnumerable<string> LegacyFiles()
-    {
-        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var roots = new List<string> { Path.Combine(local, "ToraConHelper") };
-        const int noPackage = 15700; // APPMODEL_ERROR_NO_PACKAGE
-        const int insufficientBuffer = 122;
-        uint length = 0;
-        var result = GetCurrentPackageFullName(ref length, IntPtr.Zero);
-        if (result == insufficientBuffer)
-        {
-            roots.Add(Path.Combine(local, "Packages", Windows.ApplicationModel.Package.Current.Id.FamilyName, "LocalCache", "Local", "ToraConHelper"));
-        }
-        else if (result != noPackage)
-        {
-            throw new Win32Exception(result);
-        }
-
-        foreach (var root in roots.Where(Directory.Exists))
-        foreach (var app in Directory.EnumerateDirectories(root, "ToraConHelper.exe_*"))
-        foreach (var version in Directory.EnumerateDirectories(app))
-            yield return Path.Combine(version, "user.config");
-    }
-
-    [DllImport("kernel32.dll", ExactSpelling = true)]
-    private static extern int GetCurrentPackageFullName(ref uint length, IntPtr packageFullName);
 }
