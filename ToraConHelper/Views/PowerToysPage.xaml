@@ -55,7 +55,7 @@
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Euro Truck Simulator 2" />
             </ui:SettingsExpander.Header>
             <ui:SettingsExpander.Content>
-                <StackPanel Orientation="Horizontal" Spacing="8" Margin="20,0">
+                <StackPanel Orientation="Horizontal" Spacing="2" Margin="20,0">
                     <Button Margin="0" Command="{Binding OpenGameFolderCommand}">
                         <Button.Content>
                             <TextBlock Style="{StaticResource actionButtonLabelStyle}">
@@ -92,6 +92,7 @@
                             </Button>
                             <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel HorizontalAlignment="Stretch">
                             <TextBox Text="{Binding GameDataFolder, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="GameDataFolder" AutomationProperties.Name="データ フォルダ" />
                             <ItemsControl Margin="0,10" HorizontalAlignment="Stretch">
@@ -100,13 +101,7 @@
                                         <local:WrappingPanel />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
-                                <ItemsControl.Resources>
-                                    <Style TargetType="Button">
-                                        <Setter Property="Margin" Value="0,5,20,5" />
-                                        <Setter Property="Padding" Value="8" />
-                                    </Style>
-                                </ItemsControl.Resources>
-                                <Button Command="{Binding OpenGameLogCommand}">
+                                <Button Margin="0,5,20,5" Padding="8" Command="{Binding OpenGameLogCommand}">
                                     <Button.Content>
                                         <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text=" game.log.txt 表示" />
@@ -114,7 +109,7 @@
                                         </TextBlock>
                                     </Button.Content>
                                 </Button>
-                                <Button Command="{Binding OpenGameConfigCommand}">
+                                <Button Margin="0,5,20,5" Padding="8" Command="{Binding OpenGameConfigCommand}">
                                     <Button.Content>
                                         <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="config.cfg 表示" />
@@ -122,7 +117,7 @@
                                         </TextBlock>
                                     </Button.Content>
                                 </Button>
-                                <Button Command="{Binding OpenModFolderCommand}">
+                                <Button Margin="0,5,20,5" Padding="8" Command="{Binding OpenModFolderCommand}">
                                     <Button.Content>
                                         <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="mod フォルダ表示" />
@@ -137,12 +132,14 @@
                 <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10" HorizontalAlignment="Stretch">
                         <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding LocalProfiles}" />
                     </StackPanel>
                 </ui:SettingsCard>
                 <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding SteamProfiles}" />
                     </StackPanel>
                 </ui:SettingsCard>
@@ -153,7 +150,7 @@
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="American Truck Simulator" />
             </ui:SettingsExpander.Header>
             <ui:SettingsExpander.Content>
-                <StackPanel Orientation="Horizontal" Spacing="8" Margin="20,0">
+                <StackPanel Orientation="Horizontal" Spacing="2" Margin="20,0">
                     <Button Margin="0" Command="{Binding OpenGameFolderCommand}">
                         <Button.Content>
                             <TextBlock Style="{StaticResource actionButtonLabelStyle}">
@@ -190,6 +187,7 @@
                             </Button>
                             <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="データ フォルダ" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBox Text="{Binding GameDataFolder, Mode=TwoWay}" AutomationProperties.AutomationId="GameDataFolder" AutomationProperties.Name="データ フォルダ" />
                             <ItemsControl Margin="0,10">
@@ -198,13 +196,7 @@
                                         <local:WrappingPanel />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
-                                <ItemsControl.Resources>
-                                    <Style TargetType="Button">
-                                        <Setter Property="Margin" Value="0,0,20,0" />
-                                        <Setter Property="Padding" Value="10" />
-                                    </Style>
-                                </ItemsControl.Resources>
-                                <Button Command="{Binding OpenGameLogCommand}">
+                                <Button Margin="0,0,20,0" Padding="10" Command="{Binding OpenGameLogCommand}">
                                     <Button.Content>
                                         <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text=" game.log.txt 表示" />
@@ -212,7 +204,7 @@
                                         </TextBlock>
                                     </Button.Content>
                                 </Button>
-                                <Button Command="{Binding OpenGameConfigCommand}">
+                                <Button Margin="0,0,20,0" Padding="10" Command="{Binding OpenGameConfigCommand}">
                                     <Button.Content>
                                         <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="config.cfg 表示" />
@@ -220,7 +212,7 @@
                                         </TextBlock>
                                     </Button.Content>
                                 </Button>
-                                <Button Command="{Binding OpenModFolderCommand}">
+                                <Button Margin="0,0,20,0" Padding="10" Command="{Binding OpenModFolderCommand}">
                                     <Button.Content>
                                         <TextBlock Style="{StaticResource actionButtonLabelStyle}">
                                             <Run Text="mod フォルダ表示" />
@@ -235,12 +227,14 @@
                 <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="ローカル プロファイル" />
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding LocalProfiles}" />
                     </StackPanel>
                 </ui:SettingsCard>
                 <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Steam プロファイル" />
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <ListBox ItemTemplate="{StaticResource profileTemplate}" ItemsSource="{Binding SteamProfiles}" />
                     </StackPanel>
                 </ui:SettingsCard>
@@ -264,6 +258,7 @@
                             <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Margin="20,0" Text="{Binding Path=TruckName}" Grid.Column="1" />
                             <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="車両" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <Grid HorizontalAlignment="Stretch">
                             <StackPanel Visibility="{Binding IsBusJob, Converter={StaticResource inverseVisibility}}" HorizontalAlignment="Stretch">
                                 <ui:SettingsCard HorizontalAlignment="Stretch" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">

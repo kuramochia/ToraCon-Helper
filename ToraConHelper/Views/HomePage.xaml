@@ -2,11 +2,13 @@
     <Page.Resources>
         <Style TargetType="ToggleSwitch">
             <Setter Property="Width" Value="80" />
+            <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="OnContent" Value="オン" />
             <Setter Property="OffContent" Value="オフ" />
         </Style>
         <Style x:Key="switchTitleTextBlockStyle" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
@@ -20,7 +22,7 @@
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="全体設定" />
             </ui:SettingsExpander.Header>
             <ui:SettingsExpander.Items>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16,14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -30,10 +32,11 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="テレメトリー動作" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=IsActive, Mode=TwoWay}" AutomationProperties.AutomationId="IsActive" AutomationProperties.Name="テレメトリー動作" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="ゲームからテレメトリー情報を取得し、下記のアクションを実行します。" />
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -43,10 +46,11 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="アプリ終了時にタスクトレイに格納" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=GoToTasktrayOnAppClose, Mode=TwoWay}" AutomationProperties.AutomationId="GoToTasktrayOnAppClose" AutomationProperties.Name="アプリ終了時にタスクトレイに格納" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="アプリをｘで終了すると、タスクトレイに収納されます。アプリを終了するときは、タスクトレイの右クリック メニューから。" />
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -56,10 +60,11 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="起動時にタスクトレイに格納" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=TaskTrayOnStart, Mode=TwoWay}" AutomationProperties.AutomationId="TaskTrayOnStart" AutomationProperties.Name="起動時にタスクトレイに格納" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="アプリの起動時にウィンドウを出さずにタスクトレイに格納状態で開始します。" />
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -69,10 +74,11 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="起動時に最小化" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=MinimizeOnStart, Mode=TwoWay}" AutomationProperties.AutomationId="MinimizeOnStart" AutomationProperties.Name="起動時に最小化" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="アプリの起動時にウィンドウを出さずに最小化状態で開始します。タスクトレイに格納もオンの場合はそちらを優先します。" />
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -82,6 +88,7 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="スタートアップに登録" />
                             <Button Grid.Column="1" Command="{Binding Path=RegisterStartupCommand}" Content="設定" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock>
                             <Run Text="スタートアップに登録して、ログイン時に自動起動します。" />
                             <LineBreak />
@@ -96,7 +103,7 @@
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="ウィンカー関連 アクション設定" />
             </ui:SettingsExpander.Header>
             <ui:SettingsExpander.Items>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16,14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -106,10 +113,11 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="ウィンカー戻す動作を実車に近づける" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=BlinkerLikeRealCarActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerLikeRealCarActionEnabled" AutomationProperties.Name="ウィンカー戻す動作を実車に近づける" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="ウィンカーが出ているときに、逆側のウィンカー入力をすると、ウィンカーを消すことができます。（ただし一瞬だけ逆側のウィンカーが表示されます）" />
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -119,6 +127,7 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="(トラコン専用) DirectInput を使ってウィンカー戻す動作を実車に近づける" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=BlinkerLikeRealCarDInputActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerLikeRealCarDInputActionEnabled" AutomationProperties.Name="(トラコン専用) DirectInput を使ってウィンカー戻す動作を実車に近づける" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock>
                                 <Run Text="ウィンカーが出ているときに、逆側のウィンカー入力をすると、ウィンカーを消すことができます。" />
@@ -128,7 +137,7 @@
                                 <Run FontWeight="Bold" Text="ゲーム内のキー設定から、ウィンカーの設定を外してください。" />
                             </TextBlock>
                             <TextBlock Margin="0,10,0,10" Text="ウィンカーに利用するレバー" />
-                            <ComboBox Width="200" Margin="0,0,0,10" HorizontalAlignment="Left" ItemsSource="{x:Bind BlinkerJoyStickTypes}" SelectedItem="{Binding Path=BlinkerDInputJoyStickType, Mode=TwoWay}" ToolTipService.ToolTip="ウィンカーに利用するレバー" AutomationProperties.AutomationId="BlinkerDInputJoyStickType" AutomationProperties.Name="ウィンカーに利用するレバー">
+                            <ComboBox Width="200" HorizontalAlignment="Left" ItemsSource="{x:Bind BlinkerJoyStickTypes}" SelectedItem="{Binding Path=BlinkerDInputJoyStickType, Mode=TwoWay}" ToolTipService.ToolTip="ウィンカーに利用するレバー" AutomationProperties.AutomationId="BlinkerDInputJoyStickType" AutomationProperties.Name="ウィンカーに利用するレバー">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Converter={StaticResource enumText}}" />
@@ -138,7 +147,7 @@
                         </StackPanel>
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -148,17 +157,18 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="ウィンカー オートキャンセルが動作するハンドル回転角度を調整" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=BlinkerHideOnSteeringActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerHideOnSteeringActionEnabled" AutomationProperties.Name="ウィンカー オートキャンセルが動作するハンドル回転角度を調整" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock Margin="0,0,0,10" Text="ゲームで設定しているハンドルの回転角度を指定" />
                             <ComboBox Width="100" Margin="0,0,0,10" HorizontalAlignment="Left" ItemsSource="{x:Bind SteeringRotationAngles}" SelectedItem="{Binding Path=SteeringRotationAngle, Mode=TwoWay}" ToolTipService.ToolTip="ゲームで設定しているハンドルの回転角度を指定します。" AutomationProperties.AutomationId="SteeringRotationAngle" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定します。" />
                             <TextBlock Margin="0,0,0,10" Text="ウィンカー オートキャンセルが動作するハンドル角度を指定" />
-                            <Grid Margin="10,0,10,20">
+                            <Grid Margin="10,0,10,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider x:Name="blinkerHideAngleSlider" Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="10" Maximum="{Binding Path=SteeringRotationAngle}" Minimum="0" SmallChange="1" Value="{Binding Path=BlinkerHideBySteeringAngle, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerHideBySteeringAngle" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider x:Name="blinkerHideAngleSlider" HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="10" Maximum="{Binding Path=SteeringRotationAngle}" Minimum="0" SmallChange="1" Value="{Binding Path=BlinkerHideBySteeringAngle, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerHideBySteeringAngle" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=BlinkerHideBySteeringAngle}" />
                                     <Run Text="度" />
                                 </TextBlock>
@@ -166,7 +176,7 @@
                         </StackPanel>
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -176,17 +186,18 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="高速道路 車線変更用ショート ウィンカー" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=BlinkerForLaneChangeEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerForLaneChangeEnabled" AutomationProperties.Name="高速道路 車線変更用ショート ウィンカー" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock Margin="0,0,0,10" Text="ゲームで設定しているハンドルの回転角度を指定" />
                             <ComboBox Width="100" Margin="0,0,0,10" HorizontalAlignment="Left" ItemsSource="{x:Bind SteeringRotationAngles}" SelectedItem="{Binding Path=SteeringRotationAngle, Mode=TwoWay}" ToolTipService.ToolTip="ゲームで設定しているハンドルの回転角度を指定" AutomationProperties.AutomationId="SteeringRotationAngle" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" />
                             <TextBlock Margin="0,0,0,10" Text="ショート ウィンカーが有効なハンドル回転角度" />
                             <Grid Margin="10,0,10,20">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="10" Maximum="90" Minimum="0" SmallChange="1" Value="{Binding Path=BlinkerForLaneChangeSteeringAngle, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerForLaneChangeSteeringAngle" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="10" Maximum="90" Minimum="0" SmallChange="1" Value="{Binding Path=BlinkerForLaneChangeSteeringAngle, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerForLaneChangeSteeringAngle" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Margin="0,0,0,10" Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=BlinkerForLaneChangeSteeringAngle}" />
                                     <Run Text="度" />
                                 </TextBlock>
@@ -194,11 +205,11 @@
                             <TextBlock Margin="0,0,0,10" Text="ショート ウィンカーが有効になる最低速度" />
                             <Grid Margin="10,0,10,20">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=BlinkerForLaneChangeLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerForLaneChangeLimitSpeedKph" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=BlinkerForLaneChangeLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerForLaneChangeLimitSpeedKph" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Margin="0,0,0,10" Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=BlinkerForLaneChangeLimitSpeedKph}" />
                                     <Run Text="km/h" />
                                     <Run Text=" = " />
@@ -207,13 +218,13 @@
                                 </TextBlock>
                             </Grid>
                             <TextBlock Margin="0,0,0,10" Text="ショート ウィンカーが動作する（消える）までの時間" />
-                            <Grid Margin="10,0,10,20">
+                            <Grid Margin="10,0,10,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="10" Maximum="30" Minimum="1" SmallChange="1" Value="{Binding Path=BlinkerForLaneChangeOffSeconds, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerForLaneChangeOffSeconds" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="10" Maximum="30" Minimum="1" SmallChange="1" Value="{Binding Path=BlinkerForLaneChangeOffSeconds, Mode=TwoWay}" AutomationProperties.AutomationId="BlinkerForLaneChangeOffSeconds" AutomationProperties.Name="ゲームで設定しているハンドルの回転角度を指定" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=BlinkerForLaneChangeOffSeconds}" />
                                     <Run Text="秒" />
                                 </TextBlock>
@@ -221,7 +232,7 @@
                         </StackPanel>
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -231,14 +242,15 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="リバースギアとフラッシャー(ハザードランプ)を連動する" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=AutoFlasherAtReverseActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="AutoFlasherAtReverseActionEnabled" AutomationProperties.Name="リバースギアとフラッシャー(ハザードランプ)を連動する" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock>
                                 <Run Text="リバースギアに入れた時に自動的にフラッシャー(ハザードランプ)を点灯させ、リバース解除時に消灯します。" />
                                 <LineBreak />
                                 <Run Text="リバースギアに入れる前にフラッシャー(ハザードランプ)が点灯している場合はこの設定を無視します。" />
                             </TextBlock>
-                            <StackPanel Orientation="Horizontal" Margin="0,10">
-                                <TextBlock Text="リバース解除時はフラッシャー(ハザードランプ)を消灯しない" />
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock VerticalAlignment="Center" Text="リバース解除時はフラッシャー(ハザードランプ)を消灯しない" />
                                 <ToggleSwitch Margin="20,0,0,0" IsOn="{Binding Path=IgnoreFlasherOffWhenReverseOff, Mode=TwoWay}" AutomationProperties.AutomationId="IgnoreFlasherOffWhenReverseOff" AutomationProperties.Name="リバース解除時はフラッシャー(ハザードランプ)を消灯しない" />
                             </StackPanel>
                         </StackPanel>
@@ -251,7 +263,7 @@
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="リターダー関連 アクション設定" />
             </ui:SettingsExpander.Header>
             <ui:SettingsExpander.Items>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16,14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -261,15 +273,16 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="指定速度以下でリターダーを全部戻す" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=RetarderAllReduceActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderAllReduceActionEnabled" AutomationProperties.Name="指定速度以下でリターダーを全部戻す" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock Margin="0,0,0,10" Text="指定された速度以下でリターダーを戻す入力を行うと、リターダーを一気に全段戻します。" />
-                            <Grid Margin="10,0,10,20">
+                            <Grid Margin="10,0,10,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=RetarderAllReduceActionLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderAllReduceActionLimitSpeedKph" AutomationProperties.Name="指定された速度以下でリターダーを戻す入力を行うと、リターダーを一気に全段戻します。" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=RetarderAllReduceActionLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderAllReduceActionLimitSpeedKph" AutomationProperties.Name="指定された速度以下でリターダーを戻す入力を行うと、リターダーを一気に全段戻します。" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=RetarderAllReduceActionLimitSpeedKph}" />
                                     <Run Text="km/h" />
                                     <Run Text=" = " />
@@ -280,7 +293,7 @@
                         </StackPanel>
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -290,10 +303,11 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="リターダーを一段入れたら最大段数まで上げる" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=RetarderFullOnActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderFullOnActionEnabled" AutomationProperties.Name="リターダーを一段入れたら最大段数まで上げる" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="リターダーを 0 段から一段上げると、一気にミッションの持つ最大段数まで上げます。" />
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -303,10 +317,11 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="リターダーを最大段数から一段下げたら全段下げる" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=RetarderFullOffActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderFullOffActionEnabled" AutomationProperties.Name="リターダーを最大段数から一段下げたら全段下げる" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="リターダーを最大段数から一段下げると、一気に全段戻します。" />
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -316,15 +331,16 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="指定速度以下でリターダーを自動的にオフ" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=RetarderAutoOffActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderAutoOffActionEnabled" AutomationProperties.Name="指定速度以下でリターダーを自動的にオフ" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock Margin="0,0,0,10" Text="指定された速度以下になると、操作不要でリターダーを自動的にオフにします。" />
-                            <Grid Margin="10,0,10,20">
+                            <Grid Margin="10,0,10,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=RetarderAutoOffActionLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderAutoOffActionLimitSpeedKph" AutomationProperties.Name="指定された速度以下になると、操作不要でリターダーを自動的にオフにします。" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=RetarderAutoOffActionLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderAutoOffActionLimitSpeedKph" AutomationProperties.Name="指定された速度以下になると、操作不要でリターダーを自動的にオフにします。" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=RetarderAutoOffActionLimitSpeedKph}" />
                                     <Run Text="km/h" />
                                     <Run Text=" = " />
@@ -335,7 +351,7 @@
                         </StackPanel>
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -345,15 +361,16 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="リターダーの入力を N 段スキップ" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=RetarderSkipInputActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderSkipInputActionEnabled" AutomationProperties.Name="リターダーの入力を N 段スキップ" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock Margin="0,0,0,10" Text="リターダーの入力を N 段スキップして、疑似的にリターダーの操作段数を減らします。" />
-                            <Grid Margin="10,0,10,20">
+                            <Grid Margin="10,0,10,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="1" Maximum="3" Minimum="1" SmallChange="1" Value="{Binding Path=RetarderSkipInputLevel, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderSkipInputLevel" AutomationProperties.Name="リターダーの入力を N 段スキップして、疑似的にリターダーの操作段数を減らします。" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="1" Maximum="3" Minimum="1" SmallChange="1" Value="{Binding Path=RetarderSkipInputLevel, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderSkipInputLevel" AutomationProperties.Name="リターダーの入力を N 段スキップして、疑似的にリターダーの操作段数を減らします。" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=RetarderSkipInputLevel}" />
                                     <Run Text=" 段、入力をスキップ" />
                                 </TextBlock>
@@ -361,7 +378,7 @@
                         </StackPanel>
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -371,6 +388,7 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="アクセルを踏んでいる状態でリターダーを全部戻す" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=RetarderAllReduceOnThrottleEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="RetarderAllReduceOnThrottleEnabled" AutomationProperties.Name="アクセルを踏んでいる状態でリターダーを全部戻す" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <TextBlock Text="アクセルを踏んでいる状態でリターダーを戻す入力を行うと、リターダーを一気に全段戻します。" />
                     </StackPanel>
                 </ui:SettingsCard>
@@ -381,7 +399,7 @@
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="エンジンブレーキ関連 アクション設定" />
             </ui:SettingsExpander.Header>
             <ui:SettingsExpander.Items>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16,14,16" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -391,16 +409,17 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="指定速度以下でエンジンブレーキを自動的にオフ" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=EngineBrakeAutoOffActionEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="EngineBrakeAutoOffActionEnabled" AutomationProperties.Name="指定速度以下でエンジンブレーキを自動的にオフ" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <TextBlock Margin="0,0,0,10" Text="指定された速度以下になると、エンジンブレーキ トグルスイッチを押して自動的にオフにします。" />
                             <TextBlock Margin="0,0,0,10" Text="「エンジンブレーキのトグル」キーを利用している場合に便利です。" />
-                            <Grid Margin="10,0,10,20">
+                            <Grid Margin="10,0,10,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" MaxWidth="300" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Slider Margin="0,0,0,10" HorizontalAlignment="Stretch" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=EngineBrakeAutoOffActionLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="EngineBrakeAutoOffActionLimitSpeedKph" AutomationProperties.Name="指定された速度以下になると、エンジンブレーキ トグルスイッチを押して自動的にオフにします。" Grid.Column="0" MaxWidth="300" />
-                                <TextBlock Padding="20,0" VerticalAlignment="Top" Grid.Column="1">
+                                <Slider HorizontalAlignment="Stretch" VerticalAlignment="Center" LargeChange="10" Maximum="100" Minimum="0" SmallChange="1" Value="{Binding Path=EngineBrakeAutoOffActionLimitSpeedKph, Mode=TwoWay}" AutomationProperties.AutomationId="EngineBrakeAutoOffActionLimitSpeedKph" AutomationProperties.Name="指定された速度以下になると、エンジンブレーキ トグルスイッチを押して自動的にオフにします。" Grid.Column="0" MaxWidth="300" />
+                                <TextBlock Padding="20,0" VerticalAlignment="Center" Grid.Column="1">
                                     <Run Text="{Binding Path=EngineBrakeAutoOffActionLimitSpeedKph}" />
                                     <Run Text="km/h" />
                                     <Run Text=" = " />
@@ -418,7 +437,7 @@
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="その他 アクション設定" />
             </ui:SettingsExpander.Header>
             <ui:SettingsExpander.Items>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,16,14,0" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -428,17 +447,18 @@
                             <TextBlock Style="{ThemeResource switchTitleTextBlockStyle}" Text="制限速度に合わせてクルーズコントロールを自動設定" />
                             <ToggleSwitch Grid.Column="1" IsOn="{Binding Path=FollowSpeedLimitCruiseControlEnabled, Mode=TwoWay}" AutomationProperties.AutomationId="FollowSpeedLimitCruiseControlEnabled" AutomationProperties.Name="制限速度に合わせてクルーズコントロールを自動設定" />
                         </Grid>
+                        <Border Style="{StaticResource SettingsCardDividerStyle}" />
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Margin="0,10" Text="ATS で MPH を使う" />
+                                <TextBlock Margin="0,10" VerticalAlignment="Center" Text="ATS で MPH を使う" />
                                 <ToggleSwitch Margin="20,0,0,0" IsOn="{Binding Path=CruiseControlMPHinATS, Mode=TwoWay}" AutomationProperties.AutomationId="CruiseControlMPHinATS" AutomationProperties.Name="ATS で MPH を使う" />
                             </StackPanel>
                             <TextBlock Margin="0,20,0,10" Text="クルーズコントロール ステップ (km/h or MPH)" />
-                            <ComboBox Width="100" Margin="0,0,0,10" HorizontalAlignment="Left" ItemsSource="{x:Bind CruiseControlSteps}" SelectedItem="{Binding Path=CruiseControlStep, Mode=TwoWay}" ToolTipService.ToolTip="クルーズコントロール ステップ(km/h or MPH)" AutomationProperties.AutomationId="CruiseControlStep" AutomationProperties.Name="クルーズコントロール ステップ(km/h or MPH)" />
+                            <ComboBox Width="100" HorizontalAlignment="Left" ItemsSource="{x:Bind CruiseControlSteps}" SelectedItem="{Binding Path=CruiseControlStep, Mode=TwoWay}" ToolTipService.ToolTip="クルーズコントロール ステップ(km/h or MPH)" AutomationProperties.AutomationId="CruiseControlStep" AutomationProperties.Name="クルーズコントロール ステップ(km/h or MPH)" />
                         </StackPanel>
                     </StackPanel>
                 </ui:SettingsCard>
-                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                <ui:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Padding="14,16" Margin="14,0,14,16" BorderThickness="1" CornerRadius="4">
                     <StackPanel Spacing="10">
                         <Grid>
                             <Grid.ColumnDefinitions>

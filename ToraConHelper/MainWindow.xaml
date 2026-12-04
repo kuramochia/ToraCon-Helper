@@ -10,7 +10,7 @@
         </Grid.RowDefinitions>
         <Grid x:Name="titleBar" Background="Transparent">
             <StackPanel Margin="16,0,140,0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                <FontIcon x:Name="runningIcon" Glyph="&#xE768;" FontSize="20" Visibility="Collapsed" />
+                <PathIcon x:Name="runningIcon" Data="M 5,2 L 17,10 5,18 Z" Width="20" Height="20" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Visibility="Collapsed" />
                 <Image x:Name="titleIcon" Source="ms-appx:///icon.ico" Width="20" Height="20" />
                 <TextBlock x:Name="titleText" Text="トラコン ヘルパーアプリ(仮称)" VerticalAlignment="Center" />
             </StackPanel>
