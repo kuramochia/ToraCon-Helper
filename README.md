@@ -207,13 +207,358 @@ Key2Key のスクリプト作成含め、X でこのお三方にはいろいろ�
     * まなスカ、SCANIA 2016 S/R バニラ車両用 新型テールランプ with シーケンシャルウインカー 等の Modder。
 
 ## Telemetry 情報の一覧
-[RenCloud](https://github.com/RenCloud/) さんの [README](https://github.com/RenCloud/scs-sdk-plugin/blob/master/README.md#telemetry-fields-and-the-c-object) を確認してください。
 
-### （参考）バスジョブのテレメトリー
-SDK 1.17 のバスジョブ情報は C# API の `SCSTelemetry.BusJobValues` で取得できます。`Stages` に全ステージの停留所、予定・実績時刻、予定乗降人数が入り、`CurrentStageIndex` は 0 始まりです。時刻はゲーム内の分で、未提供の値は `null` です。実行中の平均満足度は `AverageSatisfaction`、完了時の満足度は `GamePlay.JobDelivered.PassengerSatisfaction` で参照できます。
+以下は、このアプリの C# API (`SCSSdkClient.Object.SCSTelemetry`) で参照できるテレメトリー情報です。各項目の値はゲームや SDK のバージョンによって未提供の場合があります。
 
-バスジョブも既存の `JobStarted`・`JobDelivered`・`JobCancelled` イベントの対象です。`SpecialEventsValues.ActiveJobType` は `Bus` になります。通常の `JobValues` の出発・到着都市の ID と名前には、それぞれ最初のステージの出発停留所と最後のステージの到着停留所が入ります。停留所の種類は `BusJobValues.Stages` で確認できます。
+`CarJob` は内部処理用のクラスで、独立した公開プロパティはありません。車両輸送ジョブの情報は `JobValues` に反映されるため、以下では `JobValues` に含めています。
 
-PowerToys のステージ表示では、現在時刻と予定到着時刻の差を「到着予定まで」として表示します。予定時刻前はマイナスで緑、予定時刻を過ぎるとプラスで赤く表示されます。これは予定時刻までの時間であり、予想到着時刻やゲーム内の遅延表示ではありません。
+```text
+SCSTelemetry
+├── Game
+├── GameVersion
+├── TelemetryVersion
+├── DllVersion
+├── SdkActive
+├── Paused
+├── Timestamp
+├── SimulationTimestamp
+├── RenderTimestamp
+├── MultiplayerTimeOffset
+├── MaxTrailerCount
+├── CommonValues
+│   ├── GameTime (Time)
+│   ├── NextRestStop (Frequency)
+│   ├── NextRestStopTime (Time)
+│   ├── NextMandatoryBreak (Frequency)
+│   ├── NextMandatoryBreakTime (Time)
+│   └── Scale
+├── TruckValues
+│   ├── ConstantsValues
+│   │   ├── MotorValues
+│   │   │   ├── ForwardGearCount
+│   │   │   ├── ReverseGearCount
+│   │   │   ├── RetarderStepCount
+│   │   │   ├── SelectorCount
+│   │   │   ├── SlotGear
+│   │   │   ├── SlotHandlePosition
+│   │   │   ├── SlotSelectors
+│   │   │   ├── EngineRpmMax
+│   │   │   ├── DifferentialRation
+│   │   │   ├── GearRatiosForward
+│   │   │   ├── GearRatiosReverse
+│   │   │   └── ShifterTypeValue
+│   │   ├── CapacityValues
+│   │   │   ├── Fuel
+│   │   │   └── AdBlue
+│   │   ├── WarningFactorValues
+│   │   │   ├── Fuel
+│   │   │   ├── AdBlue
+│   │   │   ├── AirPressure
+│   │   │   ├── AirPressureEmergency
+│   │   │   ├── OilPressure
+│   │   │   ├── WaterTemperature
+│   │   │   └── BatteryVoltage
+│   │   ├── WheelsValues
+│   │   │   ├── Count
+│   │   │   ├── Radius
+│   │   │   ├── Simulated
+│   │   │   ├── Powered
+│   │   │   ├── Liftable
+│   │   │   ├── Steerable
+│   │   │   └── PositionValues (FVector[])
+│   │   ├── BrandId
+│   │   ├── Brand
+│   │   ├── Id
+│   │   ├── Name
+│   │   ├── LicensePlate
+│   │   ├── LicensePlateCountryId
+│   │   └── LicensePlateCountry
+│   ├── CurrentValues
+│   │   ├── ElectricEnabled
+│   │   ├── EngineEnabled
+│   │   ├── DifferentialLock
+│   │   ├── LiftAxle
+│   │   ├── LiftAxleIndicator
+│   │   ├── TrailerLiftAxle
+│   │   ├── TrailerLiftAxleIndicator
+│   │   ├── MotorValues
+│   │   │   ├── GearValues
+│   │   │   │   ├── HShifterSlot
+│   │   │   │   ├── Selected
+│   │   │   │   └── HShifterSelector
+│   │   │   └── BrakeValues
+│   │   │       ├── RetarderLevel
+│   │   │       ├── AirPressure
+│   │   │       ├── Temperature
+│   │   │       ├── ParkingBrake
+│   │   │       └── MotorBrake
+│   │   ├── DashboardValues
+│   │   │   ├── FuelValue
+│   │   │   │   ├── Amount
+│   │   │   │   ├── AverageConsumption
+│   │   │   │   └── Range
+│   │   │   ├── WarningValues
+│   │   │   │   ├── AirPressure
+│   │   │   │   ├── AirPressureEmergency
+│   │   │   │   ├── FuelW
+│   │   │   │   ├── AdBlue
+│   │   │   │   ├── OilPressure
+│   │   │   │   ├── WaterTemperature
+│   │   │   │   └── BatteryVoltage
+│   │   │   ├── GearDashboards
+│   │   │   ├── Speed (Movement)
+│   │   │   ├── CruiseControlSpeed (Movement)
+│   │   │   ├── AdBlue
+│   │   │   ├── OilPressure
+│   │   │   ├── OilTemperature
+│   │   │   ├── WaterTemperature
+│   │   │   ├── BatteryVoltage
+│   │   │   ├── RPM
+│   │   │   ├── Odometer
+│   │   │   ├── Wipers
+│   │   │   └── CruiseControl
+│   │   ├── LightsValues
+│   │   │   ├── AuxFront
+│   │   │   ├── AuxRoof
+│   │   │   ├── DashboardBacklight
+│   │   │   ├── BlinkerLeftActive
+│   │   │   ├── BlinkerLeftOn
+│   │   │   ├── BlinkerRightActive
+│   │   │   ├── BlinkerRightOn
+│   │   │   ├── Parking
+│   │   │   ├── BeamLow
+│   │   │   ├── BeamHigh
+│   │   │   ├── Beacon
+│   │   │   ├── Brake
+│   │   │   ├── Reverse
+│   │   │   └── HazardWarningLights
+│   │   ├── WheelsValues
+│   │   │   ├── Substance
+│   │   │   ├── SuspDeflection
+│   │   │   ├── Velocity
+│   │   │   ├── Steering
+│   │   │   ├── Rotation
+│   │   │   ├── Lift
+│   │   │   ├── LiftOffset
+│   │   │   └── OnGround
+│   │   ├── DamageValues
+│   │   │   ├── Engine
+│   │   │   ├── Transmission
+│   │   │   ├── Cabin
+│   │   │   ├── Chassis
+│   │   │   └── WheelsAvg
+│   │   ├── AccelerationValues
+│   │   │   ├── LinearVelocity (FVector)
+│   │   │   ├── AngularVelocity (FVector)
+│   │   │   ├── LinearAcceleration (FVector)
+│   │   │   ├── AngularAcceleration (FVector)
+│   │   │   ├── CabinAngularVelocity (FVector)
+│   │   │   └── CabinAngularAcceleration (FVector)
+│   │   └── PositionValue (DPlacement)
+│   └── Positioning
+│       ├── Cabin (FVector)
+│       ├── Head (FVector)
+│       ├── Hook (FVector)
+│       ├── HeadOffset (FPlacement)
+│       ├── CabinOffset (FPlacement)
+│       ├── HeadPositionInCabinSpace (FVector)
+│       ├── HeadPositionInVehicleSpace (FVector)
+│       ├── HeadPositionInWorldSpace (DVector)
+│       ├── CabinPositionInWorlSpace (DVector)
+│       └── HookPositionInWorldSpace (DVector)
+├── TrailerValues (Trailer[])
+│   ├── AccelerationValues
+│   │   ├── AngularAcceleration (FVector)
+│   │   ├── AngularVelocity (FVector)
+│   │   ├── LinearAcceleration (FVector)
+│   │   └── LinearVelocity (FVector)
+│   ├── Attached
+│   ├── BodyType
+│   ├── Brand
+│   ├── BrandId
+│   ├── CargoAccessoryId
+│   ├── ChainType
+│   ├── DamageValues
+│   │   ├── Body
+│   │   ├── Cargo
+│   │   ├── Chassis
+│   │   └── Wheels
+│   ├── Hook (FVector)
+│   ├── Id
+│   ├── LicensePlate
+│   ├── LicensePlateCountry
+│   ├── LicensePlateCountryId
+│   ├── Name
+│   ├── Position (DPlacement)
+│   ├── WheelsConstant
+│   │   ├── Count
+│   │   ├── Radius
+│   │   ├── Simulated
+│   │   ├── Powered
+│   │   ├── Liftable
+│   │   ├── Steerable
+│   │   └── PositionValues (FVector[])
+│   └── Wheelvalues
+│       ├── Lift
+│       ├── LiftOffset
+│       ├── OnGround
+│       ├── Rotation
+│       ├── Steering
+│       ├── Substance
+│       ├── SuspDeflection
+│       └── Velocity
+├── JobValues (通常ジョブ / CarJob)
+│   ├── DeliveryTime (Time)
+│   ├── RemainingDeliveryTime (Frequency)
+│   ├── CargoLoaded
+│   ├── SpecialJob
+│   ├── Market
+│   ├── MarketName
+│   ├── CustomerPrioCargoHandling
+│   ├── CustomerPrioTime
+│   ├── CustomerPrioVehicleAppearance
+│   ├── PlannedDistanceKm
+│   ├── CargoValues
+│   │   ├── Mass
+│   │   ├── Id
+│   │   ├── Name
+│   │   ├── UnitCount
+│   │   ├── UnitMass
+│   │   └── CargoDamage
+│   ├── CityDestinationId
+│   ├── CityDestination
+│   ├── CompanyDestinationId
+│   ├── CompanyDestination
+│   ├── CitySourceId
+│   ├── CitySource
+│   ├── CompanySourceId
+│   ├── CompanySource
+│   └── Income
+├── BusJobValues
+│   ├── CurrentStageIndex
+│   ├── Income
+│   ├── PlannedDistanceKm
+│   ├── Market
+│   ├── MarketName
+│   ├── AverageSatisfaction
+│   ├── Stages (IReadOnlyList<Stage>)
+│   │   └── Stage
+│   │       ├── SourceType
+│   │       ├── SourceId
+│   │       ├── SourceName
+│   │       ├── DestinationType
+│   │       ├── DestinationId
+│   │       ├── DestinationName
+│   │       ├── PlannedDepartureTime
+│   │       ├── ActualDepartureTime
+│   │       ├── PlannedArrivalTime
+│   │       ├── ActualArrivalTime
+│   │       ├── PlannedEnteringPassengers
+│   │       └── PlannedLeavingPassengers
+│   └── Error
+├── NavigationValues
+│   ├── NavigationDistance
+│   ├── NavigationTime
+│   └── SpeedLimit (Movement)
+├── ControlValues
+│   ├── InputValues
+│   │   ├── Steering
+│   │   ├── Throttle
+│   │   ├── Brake
+│   │   └── Clutch
+│   └── GameValues
+│       ├── Steering
+│       ├── Throttle
+│       ├── Brake
+│       └── Clutch
+├── SpecialEventsValues
+│   ├── OnJob
+│   ├── ActiveJobType
+│   ├── JobFinished
+│   ├── JobCancelled
+│   ├── JobDelivered
+│   ├── OnBusJob
+│   ├── Fined
+│   ├── Tollgate
+│   ├── Ferry
+│   ├── Train
+│   ├── Refuel
+│   └── RefuelPayed
+├── GamePlay
+│   ├── JobCancelled
+│   │   ├── Penalty
+│   │   ├── Finished (Time)
+│   │   └── Started (Time)
+│   ├── JobDelivered
+│   │   ├── AutoLoaded
+│   │   ├── AutoParked
+│   │   ├── CargoDamage
+│   │   ├── VehicleDamage
+│   │   ├── PassengerSatisfaction
+│   │   ├── DeliveryTime (Time)
+│   │   ├── DistanceKm
+│   │   ├── EarnedXp
+│   │   ├── Revenue
+│   │   ├── Finished (Time)
+│   │   ├── Started (Time)
+│   │   └── StartedBackup (Time)
+│   ├── FinedEvent
+│   │   ├── Amount
+│   │   └── Offence
+│   ├── TollgateEvent
+│   │   └── PayAmount
+│   ├── FerryEvent
+│   │   ├── PayAmount
+│   │   ├── SourceId
+│   │   ├── SourceName
+│   │   ├── TargetId
+│   │   └── TargetName
+│   ├── TrainEvent
+│   │   ├── PayAmount
+│   │   ├── SourceId
+│   │   ├── SourceName
+│   │   ├── TargetId
+│   │   └── TargetName
+│   └── RefuelEvent
+│       └── Amount
+└── Substances (List<Substance>)
+    └── Substance
+        ├── Index
+        └── Value
+```
 
-全ステージは既存の 32 KiB マップとは別の共有メモリで渡されます。読み取りに失敗した場合は `BusJobValues.Error` に理由が入り、ステージを一部だけ正常データとして返すことはありません。ステージ数の固定上限はありませんが、データサイズは 4 GiB 未満で、利用可能なメモリ等の OS 制限を受けます。`SCSSdkConvert.Convert` にメインマップだけを直接渡した場合、別マップにあるステージは取得できないため、`SharedMemory.Update` または `SCSSdkTelemetry` を使用してください。
+上記で使用している共通の値型は次のとおりです。
+
+```text
+共通の値型
+├── Time
+│   ├── Value
+│   └── Date
+├── Frequency
+│   ├── Value
+│   └── Date
+├── Movement
+│   ├── Value
+│   ├── Kph
+│   └── Mph
+├── FVector
+│   ├── X
+│   ├── Y
+│   └── Z
+├── DVector
+│   ├── X
+│   ├── Y
+│   └── Z
+├── Euler
+│   ├── Heading
+│   ├── Pitch
+│   └── Roll
+├── FPlacement
+│   ├── Position (FVector)
+│   └── Orientation (Euler)
+└── DPlacement
+    ├── Position (DVector)
+    └── Orientation (Euler)
+```
+
+プロパティ名は C# API の名前に合わせています。
