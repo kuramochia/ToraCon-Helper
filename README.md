@@ -46,6 +46,7 @@ ETS2/ATS の [Telemetry SDK](https://modding.scssoft.com/wiki/Documentation/Engi
 
 ## アプリの設定
 設定を変更すると、`MyDocuments¥ToraCon-Helper` フォルダに `ToraCon-Helper_Settings.json` を出力します。
+ウィンドウの表示位置とサイズは、同じフォルダに `ToraCon-Helper_Window.json` として保存します。
 
 ### 全体設定
 #### テレメトリー動作
