@@ -91,6 +91,7 @@ public partial class MainWindow
         }
         else
         {
+            windowPositionSettings.SaveWindowState();
             base.OnClosing(e);
         }
     }
