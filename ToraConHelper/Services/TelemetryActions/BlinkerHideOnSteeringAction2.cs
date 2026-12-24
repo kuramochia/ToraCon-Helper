@@ -19,6 +19,11 @@ public class BlinkerHideOnSteeringAction2 : TelemetryActionBase, IBlinkerHideOnS
     private const int LeftDirection = 1;
     private const int RightDirection = -1;
 
+    /// <summary>
+    /// 遊び幅をカム間隔に対する割合で決める係数（2.5%）。
+    /// </summary>
+    private const float SteeringPlaySpacingRatio = 0.025f;
+
     // 戻し方向の微小変動を無視する幅。カム間隔に対する割合と上限の小さい方を使う。
     private const double MaxSteeringDeadband = 0.001;
     private const double SteeringDeadbandSpacingRatio = 0.01;
@@ -32,10 +37,17 @@ public class BlinkerHideOnSteeringAction2 : TelemetryActionBase, IBlinkerHideOnS
     /// </summary>
     public float BlinkerHidePosition { get; set; } = 1f;
 
+    /// <summary>
+    /// カム間隔に対する遊び幅（正規化値）。
+    /// </summary>
+    private float BlinkerHidePlayPosition => BlinkerHidePosition * SteeringPlaySpacingRatio;
+
     private readonly Action<bool> _cancelBlinker;
     private float? _previousSteering;
+    private float? _startingSteering;
     private float _previousCamSpacing;
     private int _direction;
+    private bool _hasSteeredInBlinkerDirection;
 
     public BlinkerHideOnSteeringAction2() : this(CancelBlinker) { }
 
@@ -63,6 +75,8 @@ public class BlinkerHideOnSteeringAction2 : TelemetryActionBase, IBlinkerHideOnS
             _direction = direction;
             _previousCamSpacing = spacing;
             _previousSteering = steering;
+            _startingSteering = steering;
+            _hasSteeredInBlinkerDirection = false;
             return false;
         }
 
@@ -70,17 +84,34 @@ public class BlinkerHideOnSteeringAction2 : TelemetryActionBase, IBlinkerHideOnS
         var deadband = Math.Min(MaxSteeringDeadband, spacing * SteeringDeadbandSpacingRatio);
         if (steering >= previous)
         {
+            if (steering > _startingSteering!.Value + BlinkerHidePlayPosition)
+            {
+                _hasSteeredInBlinkerDirection = true;
+            }
             _previousSteering = steering;
         }
         else if (previous - steering >= deadband)
         {
-            // 0はカム位置ではない。カム上からの移動は通過に含めない。
+            // カム上から離れる動きは通過に含めない。
             var rounding = Math.Min(spacing * MaxRoundingSpacingRatio, Math.Max(Math.Abs(previous), Math.Abs(steering)) * SteeringRoundingRatio);
             var index = Math.Ceiling((previous - rounding) / spacing) - 1;
-            if (index == 0) index = -1;
             var cam = index * spacing;
             if (steering <= cam + rounding)
             {
+                // ウィンカー方向へ切った後、戻る方向に通過したカムだけを解除に使う。
+                if (!_hasSteeredInBlinkerDirection || cam < 0f)
+                {
+                    _previousSteering = steering;
+                    return false;
+                }
+
+                if (BlinkerHidePlayPosition > 0f &&
+                    Math.Abs(cam - _startingSteering!.Value) <= BlinkerHidePlayPosition + rounding)
+                {
+                    _previousSteering = steering;
+                    return false;
+                }
+
                 Reset();
                 _cancelBlinker(direction == LeftDirection);
                 return true;
@@ -98,7 +129,9 @@ public class BlinkerHideOnSteeringAction2 : TelemetryActionBase, IBlinkerHideOnS
     private void Reset()
     {
         _previousSteering = null;
+        _startingSteering = null;
         _direction = NoDirection;
+        _hasSteeredInBlinkerDirection = false;
     }
 
     private static void CancelBlinker(bool left)
