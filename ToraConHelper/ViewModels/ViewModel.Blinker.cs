@@ -59,7 +59,7 @@ public partial class ViewModel
 
     partial void OnBlinkerHideOnSteeringActionEnabledChanged(bool oldValue, bool newValue)
     {
-        OnActionEnabledChanged<BlinkerHideOnSteeringAction>(oldValue, newValue);
+        OnActionEnabledChanged<IBlinkerHideOnSteeringAction>(oldValue, newValue);
         Save();
     }
 
@@ -86,7 +86,7 @@ public partial class ViewModel
 
     private void BlinkerHideBySteeringAngleChanged()
     {
-        var action = App.Current.Services.GetService<BlinkerHideOnSteeringAction>();
+        var action = App.Current.Services.GetService<IBlinkerHideOnSteeringAction>();
         // 角度から相対値に変換
         action!.BlinkerHidePosition = (float)BlinkerHideBySteeringAngle / (SteeringRotationAngle / 2);
     }

@@ -190,10 +190,12 @@
                                     Width="300"
                                     Margin="0,0,0,10"
                                     HorizontalAlignment="Left"
-                                    LargeChange="10"
+                                    LargeChange="15"
                                     Maximum="{Binding Path=SteeringRotationAngle}"
                                     Minimum="0"
-                                    SmallChange="1"
+                                    SmallChange="15"
+                                    TickFrequency="15"
+                                    IsSnapToTickEnabled="True"
                                     Value="{Binding Path=BlinkerHideBySteeringAngle}" />
                                 <TextBlock Padding="20,0" VerticalAlignment="Top">
                                     <Run Text="{Binding Path=BlinkerHideBySteeringAngle}" />
