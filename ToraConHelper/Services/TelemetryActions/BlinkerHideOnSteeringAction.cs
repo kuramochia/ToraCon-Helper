@@ -4,7 +4,7 @@ using SCSSdkClient.Object;
 namespace ToraConHelper.Services.TelemetryActions;
 
 // ウィンカーが出ているときにハンドルを指定角度まで回したらウィンカーを消すアクション
-public class BlinkerHideOnSteeringAction : TelemetryActionBase
+public class BlinkerHideOnSteeringAction : TelemetryActionBase, IBlinkerHideOnSteeringAction
 {
     /// <summary>
     /// ウィンカーを消すまでの指定角度（0~1）マイナスはダメ

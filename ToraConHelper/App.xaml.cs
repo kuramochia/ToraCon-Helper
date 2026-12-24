@@ -110,10 +110,10 @@ public partial class App : Application
                 Content = msg,
                 PrimaryButtonText = "はい",
                 CloseButtonText = "いいえ",
-                IsPrimaryButtonEnabled  = true,
+                IsPrimaryButtonEnabled = true,
                 IsCloseButtonEnabled = true,
             };
-            if((await msgBox.ShowDialogAsync()) == WpfUi.MessageBoxResult.Primary)
+            if ((await msgBox.ShowDialogAsync()) == WpfUi.MessageBoxResult.Primary)
             {
                 // Create new process
                 var pInfo = new ProcessStartInfo("ToraConHelper_installer.exe", "-install")
@@ -162,7 +162,8 @@ public partial class App : Application
         // Services.TelemetryActions
         services.AddSingleton<BlinkerLikeRealCarAction>();
         services.AddSingleton<RetarderAllReduceAction>();
-        services.AddSingleton<BlinkerHideOnSteeringAction>();
+        //services.AddSingleton<IBlinkerHideOnSteeringAction, BlinkerHideOnSteeringAction>();
+        services.AddSingleton<IBlinkerHideOnSteeringAction, BlinkerHideOnSteeringAction2>();
         services.AddSingleton<RetarderFullOnAction>();
         services.AddSingleton<RetarderFullOffAction>();
         services.AddSingleton<EngineBrakeAutoOffAction>();
