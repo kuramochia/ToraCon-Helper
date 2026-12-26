@@ -94,8 +94,9 @@ public class BlinkerHideOnSteeringAction2 : TelemetryActionBase, IBlinkerHideOnS
         {
             // カム上から離れる動きは通過に含めない。
             var rounding = Math.Min(spacing * MaxRoundingSpacingRatio, Math.Max(Math.Abs(previous), Math.Abs(steering)) * SteeringRoundingRatio);
-            var index = Math.Ceiling((previous - rounding) / spacing) - 1;
-            var cam = index * spacing;
+            // カムを間隔の半分だけずらし、前回位置より手前にあるカムを求める。
+            var index = Math.Ceiling((previous - rounding) / spacing - 0.5) - 1;
+            var cam = (index + 0.5) * spacing;
             if (steering <= cam + rounding)
             {
                 // ウィンカー方向へ切った後、戻る方向に通過したカムだけを解除に使う。

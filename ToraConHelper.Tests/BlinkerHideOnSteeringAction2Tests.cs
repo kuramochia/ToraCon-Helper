@@ -34,15 +34,25 @@ public class BlinkerHideOnSteeringAction2Tests
     }
 
     [TestMethod]
-    [DataRow(0f, 0.3f, 0.2f, true)]
-    [DataRow(0.5f, 0.7f, 0.6f, true)]
-    [DataRow(0f, -0.3f, -0.2f, false)]
+    [DataRow(0f, 0.3f, 0.09f, true)]
+    [DataRow(0f, -0.3f, -0.09f, false)]
     public void ReturnAcrossCamCancels(float start, float outward, float returned, bool left)
     {
         Assert.IsFalse(Update(start, left, !left));
         Assert.IsFalse(Update(outward, left, !left));
         Assert.IsTrue(Update(returned, left, !left));
         CollectionAssert.AreEqual(new[] { left }, _cancellations);
+    }
+
+    [TestMethod]
+    public void ReturningAcrossStartCamDoesNotCancelButNextCamDoes()
+    {
+        Assert.IsFalse(Update(0.5f));
+        Assert.IsFalse(Update(0.7f));
+        Assert.IsFalse(Update(0.49f));
+        Assert.AreEqual(0, _cancellations.Count);
+        Assert.IsTrue(Update(0.29f));
+        CollectionAssert.AreEqual(new[] { true }, _cancellations);
     }
 
     [TestMethod]
@@ -66,17 +76,26 @@ public class BlinkerHideOnSteeringAction2Tests
     }
 
     [TestMethod]
-    public void CenterCamCancelsWhenCrossedOutsidePlay()
+    public void CamHalfwayBetweenCenterAndSpacingCancels()
     {
         Assert.IsFalse(Update(0.05f));
-        Assert.IsFalse(Update(0.1f));
-        Assert.IsTrue(Update(0f));
+        Assert.IsFalse(Update(0.2f));
+        Assert.IsTrue(Update(0.09f));
         CollectionAssert.AreEqual(new[] { true }, _cancellations);
     }
 
     [TestMethod]
-    [DataRow(true, -0.1f, -0.3f, 0.3f, 0.2f)]
-    [DataRow(false, 0.1f, 0.3f, -0.3f, -0.2f)]
+    public void CenterIsNotACamWithOffsetPlacement()
+    {
+        Assert.IsFalse(Update(0f));
+        Assert.IsFalse(Update(0.05f));
+        Assert.IsFalse(Update(0f));
+        Assert.AreEqual(0, _cancellations.Count);
+    }
+
+    [TestMethod]
+    [DataRow(true, -0.1f, -0.3f, 0.3f, 0.09f)]
+    [DataRow(false, 0.1f, 0.3f, -0.3f, -0.09f)]
     public void OppositeSteeringDoesNotCancelAndSignalSideReturnDoes(
         bool left,
         float oppositeStep,
@@ -98,13 +117,12 @@ public class BlinkerHideOnSteeringAction2Tests
     public void DeadbandFiltersJitterAndAccumulatesSmallReturnMovements()
     {
         Assert.IsFalse(Update(0.19f));
-        Assert.IsFalse(Update(0.3f));
+        Assert.IsFalse(Update(0.4f));
         Assert.IsFalse(Update(0.3004f));
         Assert.IsFalse(Update(0.2998f));
         Assert.IsFalse(Update(0.3003f));
-        Assert.IsFalse(Update(0.2004f));
-        Assert.IsFalse(Update(0.1998f));
-        Assert.IsTrue(Update(0.1993f));
+        Assert.IsFalse(Update(0.3002f));
+        Assert.IsTrue(Update(0.2993f));
         Assert.AreEqual(1, _cancellations.Count);
     }
 
@@ -114,11 +132,14 @@ public class BlinkerHideOnSteeringAction2Tests
         Assert.IsFalse(Update(0.5f));
         Assert.IsFalse(Update(-0.5f, false, true));
         Assert.IsFalse(Update(-0.7f, false, true));
-        Assert.IsTrue(Update(-0.6f, false, true));
+        Assert.IsFalse(Update(-0.49f, false, true));
+        Assert.IsTrue(Update(-0.29f, false, true));
         Assert.IsFalse(Update(0.5f, false, false));
         Assert.IsFalse(Update(0.5f));
         Assert.IsFalse(Update(0.7f));
-        Assert.IsTrue(Update(0.6f));
+        Assert.IsFalse(Update(0.6f));
+        Assert.IsFalse(Update(0.4f));
+        Assert.IsTrue(Update(0.29f));
         CollectionAssert.AreEqual(new[] { false, true }, _cancellations);
     }
 
@@ -127,12 +148,13 @@ public class BlinkerHideOnSteeringAction2Tests
     {
         Assert.IsFalse(Update(0.5f));
         Assert.IsFalse(Update(0.7f));
-        Assert.IsTrue(Update(0.6f));
+        Assert.IsFalse(Update(0.49f));
+        Assert.IsTrue(Update(0.29f));
         Assert.IsFalse(Update(0.1f));
         _action.OnActionRemoved();
-        Assert.IsFalse(Update(-0.3f, false, true));
-        Assert.IsFalse(Update(-0.5f, false, true));
-        Assert.IsTrue(Update(-0.4f, false, true));
+        Assert.IsFalse(Update(-0.4f, false, true));
+        Assert.IsFalse(Update(-0.7f, false, true));
+        Assert.IsTrue(Update(-0.49f, false, true));
         Assert.AreEqual(2, _cancellations.Count);
     }
 
@@ -159,17 +181,19 @@ public class BlinkerHideOnSteeringAction2Tests
         _action.BlinkerHidePosition = 0.3f;
         Assert.IsFalse(Update(0.2f));
         Assert.IsFalse(Update(0.4f));
-        Assert.IsTrue(Update(0.3f));
+        Assert.IsFalse(Update(0.3f));
+        Assert.IsTrue(Update(0.1f));
     }
 
     [TestMethod]
     public void PlayIgnoresCamNearBlinkerStartButStillCancelsAtNextCam()
     {
-        Assert.IsFalse(Update(0.201f));
+        Assert.IsFalse(Update(0.101f));
         Assert.IsFalse(Update(0.3f));
-        Assert.IsFalse(Update(0.2f));
+        Assert.IsFalse(Update(0.09f));
         Assert.AreEqual(0, _cancellations.Count);
-        Assert.IsTrue(Update(-0.2f));
+        Assert.IsFalse(Update(0.5f));
+        Assert.IsTrue(Update(0.29f));
         Assert.AreEqual(1, _cancellations.Count);
     }
 
@@ -199,13 +223,13 @@ public class BlinkerHideOnSteeringAction2Tests
     public void EndStopCamAndNonDivisorSpacing()
     {
         _action.BlinkerHidePosition = 1f;
-        Assert.IsFalse(Update(0.9f));
+        Assert.IsFalse(Update(0.4f));
+        Assert.IsFalse(Update(0.8f));
         Assert.IsFalse(Update(1f));
-        Assert.IsFalse(Update(0.9f));
-        Assert.IsTrue(Update(-1f));
+        Assert.IsTrue(Update(0.49f));
         _action.BlinkerHidePosition = 0.3f;
         Assert.IsFalse(Update(0.8f));
         Assert.IsFalse(Update(0.9f));
-        Assert.IsTrue(Update(0.6f));
+        Assert.IsTrue(Update(0.7f));
     }
 }
